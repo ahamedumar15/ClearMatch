@@ -1,0 +1,9 @@
+# The dashboard can start runs on the configured credentials and approve freezes,
+# so it listens on this machine only. Remove `address` to share it on the network.
+[server]
+address = "localhost"
+port = 8501
+headless = true
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,6 @@
+anthropic>=1.17,<2
+claude-agent-sdk>=0.2.170
+langsmith>=0.14
+rapidfuzz>=3.9
+streamlit>=1.45
+pandas>=2.0

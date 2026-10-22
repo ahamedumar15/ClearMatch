@@ -1,0 +1,71 @@
+[
+  {
+    "entry_id": "WL-SEED-001",
+    "primary_name": "Kestrel Marine Holdings FZE",
+    "aliases": [
+      "Kestrel Marine"
+    ],
+    "dob": "",
+    "nationality": "",
+    "id_numbers": [],
+    "list_name": "UNSC Consolidated List (synthetic)",
+    "reference": "SYN-PF-2024-002",
+    "added_at": "2024-03-11T09:00:00+00:00"
+  },
+  {
+    "entry_id": "WL-SEED-002",
+    "primary_name": "Tomas Varga BRENNIK",
+    "aliases": [
+      "T. V. Brennik"
+    ],
+    "dob": "1966-02-14",
+    "nationality": "Hungarian",
+    "id_numbers": [
+      "HB0193344"
+    ],
+    "list_name": "UNSC Consolidated List (synthetic)",
+    "reference": "SYN-PF-2024-009",
+    "added_at": "2024-07-02T09:00:00+00:00"
+  },
+  {
+    "entry_id": "WL-SEED-003",
+    "primary_name": "Rashid Omar QUENTARI",
+    "aliases": [
+      "Rasheed Quentari"
+    ],
+    "dob": "1980-10-01",
+    "nationality": "Unknown",
+    "id_numbers": [],
+    "list_name": "UNSC Consolidated List (synthetic)",
+    "reference": "SYN-TF-2025-004",
+    "added_at": "2025-01-20T09:00:00+00:00"
+  },
+  {
+    "entry_id": "WL-SEED-004",
+    "primary_name": "Lindqvist Northern Shipping Ltd",
+    "aliases": [],
+    "dob": "",
+    "nationality": "",
+    "id_numbers": [
+      "IMO 9334120"
+    ],
+    "list_name": "UNSC Consolidated List (synthetic)",
+    "reference": "SYN-PF-2025-011",
+    "added_at": "2025-06-15T09:00:00+00:00"
+  },
+  {
+    "entry_id": "WL-SEED-005",
+    "primary_name": "Mira Solenne DACOURT",
+    "aliases": [
+      "Mira Dacourt"
+    ],
+    "dob": "1974-05-30",
+    "nationality": "French",
+    "id_numbers": [
+      "FR22K8811"
+    ],
+    "list_name": "UNSC Consolidated List (synthetic)",
+    "reference": "SYN-PF-2025-017",
+    "added_at": "2025-11-03T09:00:00+00:00"
+  }
+]

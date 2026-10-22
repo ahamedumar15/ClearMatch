@@ -1,0 +1,69 @@
+{
+  "designation_reference": "SYN-PF-2026-014",
+  "notice": "fiu_2026_014_volkanov.txt",
+  "expected_alerts": {
+    "C00037": {
+      "name": "Arkadi Volkanov",
+      "decision": "CLEAR",
+      "why": "DOB and passport differ"
+    },
+    "C00058": {
+      "name": "Arkady P. Volkanov",
+      "decision": "CLEAR",
+      "why": "DOB and passport differ"
+    },
+    "C00091": {
+      "name": "Arkadiy Volkanoff",
+      "decision": "CLEAR",
+      "why": "DOB, passport and nationality differ"
+    },
+    "C00124": {
+      "name": "A. Volkanov",
+      "decision": "CLEAR",
+      "why": "DOB, passport and nationality differ"
+    },
+    "C00166": {
+      "name": "Arkadii P. Volkanov",
+      "decision": "ESCALATE",
+      "why": "Name and nationality match; DOB and ID missing"
+    },
+    "C00203": {
+      "name": "Arkadia Volkanova",
+      "decision": "CLEAR",
+      "why": "DOB and passport differ"
+    },
+    "C00247": {
+      "name": "Arcadi Volcanov",
+      "decision": "CLEAR",
+      "why": "DOB, passport and nationality differ"
+    },
+    "C00288": {
+      "name": "Arkadi Volkanoff",
+      "decision": "RECOMMEND_FREEZE",
+      "why": "DOB, passport and nationality match"
+    },
+    "C00311": {
+      "name": "Volkanov Arkadi",
+      "decision": "CLEAR",
+      "why": "DOB and passport differ"
+    },
+    "C00359": {
+      "name": "Arkady Wolkanow",
+      "decision": "CLEAR",
+      "why": "DOB, passport and nationality differ"
+    },
+    "C00402": {
+      "name": "Arkadi Volkhanov",
+      "decision": "CLEAR",
+      "why": "DOB, passport and nationality differ"
+    },
+    "C00455": {
+      "name": "Arkadi Petrov Volkanov",
+      "decision": "CLEAR",
+      "why": "DOB and passport differ (same birth year)"
+    }
+  },
+  "true_matches": [
+    "C00288"
+  ]
+}

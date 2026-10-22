@@ -1,0 +1,501 @@
+customer_id,full_name,dob,nationality,nic,passport_no,address,occupation,account_opened,risk_tier,account_status
+C00001,Priya Nadarajah,2003-01-24,Sri Lankan,200330881459,,Dehiwala,Doctor,2014-09-02,Low,Active
+C00002,Meena Mahendran,1989-01-15,Sri Lankan,198912300332,,Colombo 05,Nurse,2024-04-14,Medium,Active
+C00003,Kasun Wijesinghe,1988-12-26,Sri Lankan,198812945568,,Jaffna,Garment exporter,2014-03-14,Low,Active
+C00004,Priya Thambiah,1951-11-06,Sri Lankan,195114859958,N6184138,Colombo 03,Hotel manager,2020-06-10,High,Active
+C00005,Muhammad Faiz Hameed,1980-10-11,Sri Lankan,198006055763,,Dehiwala,Hotel manager,2020-04-09,Low,Active
+C00006,Ishara Samarasinghe,1992-01-26,Sri Lankan,199224667233,,Colombo 03,Doctor,2025-06-17,Medium,Active
+C00007,Fathima Farook,1991-12-10,Sri Lankan,199131956283,,Kurunegala,Fisheries trader,2017-01-13,Medium,Active
+C00008,Iresha Rodrigo,1985-12-25,Sri Lankan,198512973373,,Galle,Driver,2017-02-18,Medium,Active
+C00009,Anushka Herath,1981-01-23,Sri Lankan,198100504339,N8687780,Dehiwala,Driver,2023-04-04,Low,Active
+C00010,Thilini Abeysekera,1988-07-25,Sri Lankan,198822373116,,Colombo 03,Hotel manager,2022-12-24,Low,Active
+C00011,Iresha Liyanage,1953-10-29,Sri Lankan,195313359365,,Colombo 07,Civil servant,2018-07-04,Low,Active
+C00012,Kasun Karunaratne,1989-09-19,Sri Lankan,198907558903,,Colombo 05,Teacher,2022-09-30,Medium,Active
+C00013,Kasun Ratnayake,1952-06-14,Sri Lankan,195206281405,N5505293,Trincomalee,Garment exporter,2022-02-13,Low,Active
+C00014,Shanika Wickramasinghe,1997-04-23,Sri Lankan,199728029219,,Colombo 07,Doctor,2020-01-05,Low,Active
+C00015,Zainab Marikar,1959-05-14,Sri Lankan,195926054006,,Colombo 07,Driver,2023-04-27,Low,Active
+C00016,Mohamed Rizwan Jaleel,1979-12-07,Sri Lankan,197917884708,,Dehiwala,Teacher,2016-05-30,Low,Active
+C00017,Chamari Abeysekera,1972-03-30,Sri Lankan,197223974923,,Colombo 07,Shop owner,2012-07-28,Low,Active
+C00018,Sanduni de Silva,1975-03-08,Sri Lankan,197528152318,N3908563,Colombo 03,Retired,2025-04-05,Low,Active
+C00019,Sofia Rossi,2002-06-30,Italian,,X1343426,Colombo 07,Retired,2024-03-20,Medium,Active
+C00020,Tharindu Wijesinghe,1957-05-10,Sri Lankan,195714055752,,Moratuwa,Engineer,2023-11-20,Low,Active
+C00021,Thilini Karunaratne,1968-08-20,Sri Lankan,196814861302,N9712997,Kurunegala,Tea estate manager,2020-08-05,Low,Active
+C00022,Lakshmi Nadarajah,1969-07-26,Sri Lankan,196900312205,,Trincomalee,Software developer,2014-09-10,Low,Active
+C00023,Rifka Jaleel,1961-05-15,Sri Lankan,196108146098,,Batticaloa,Garment exporter,2021-02-24,Low,Active
+C00024,Gayan Gunawardena,1970-03-01,Sri Lankan,197029238626,,Trincomalee,Driver,2024-01-28,Low,Active
+C00025,Sajith Fernando,1984-02-14,Sri Lankan,198418394680,,Trincomalee,Retired,2014-12-22,Low,Active
+C00026,Dinesh Bandara,1950-09-26,Sri Lankan,195013433570,N7906212,Moratuwa,Fisheries trader,2014-05-20,Low,Active
+C00027,Sofia Rossi,1953-08-27,Italian,,A6199572,Colombo 05,Engineer,2017-10-06,Low,Active
+C00028,Pradeep Ekanayake,1976-06-05,Sri Lankan,197632185815,,Colombo 03,Fisheries trader,2024-08-02,Low,Active
+C00029,Sajith Jayasinghe,1986-07-05,Sri Lankan,198635249040,,Trincomalee,Fisheries trader,2021-01-24,Low,Active
+C00030,Iresha Karunaratne,1976-12-19,Sri Lankan,197601336887,,Galle,Student,2017-08-22,Low,Active
+C00031,Muhammad Faiz Marikar,1997-07-16,Sri Lankan,199710273513,N2889074,Colombo 07,Doctor,2014-09-29,Low,Active
+C00032,Upul Dissanayake,1976-10-06,Sri Lankan,197601555675,,Jaffna,Civil servant,2014-10-02,Low,Active
+C00033,Dilani Bandara,2004-06-11,Sri Lankan,200427803724,,Matara,Retired,2020-08-12,Low,Active
+C00034,Nimal Herath,1958-04-02,Sri Lankan,195827862762,,Jaffna,Shop owner,2024-06-11,Low,Active
+C00035,Chathura Herath,1948-05-30,Sri Lankan,194817582969,,Ratnapura,Software developer,2025-04-25,Low,Active
+C00036,Elena Petrova,1966-10-14,Bulgarian,,A4721835,Trincomalee,Driver,2013-04-05,Low,Active
+C00037,Arkadi Volkanov,1988-04-17,Russian,,R7720415,Colombo 03,Yoga instructor,2015-05-20,Medium,Active
+C00038,Ruwan Kumara,1965-11-10,Sri Lankan,196510349116,,Trincomalee,Tea estate manager,2020-12-13,Medium,Active
+C00039,Tharindu Karunaratne,1997-02-01,Sri Lankan,199707963551,,Jaffna,Hotel manager,2024-04-22,Medium,Active
+C00040,Anushka Senanayake,2002-05-04,Sri Lankan,200228095814,N2690330,Colombo 03,Driver,2023-09-26,Medium,Active
+C00041,Nadeesha Wijesinghe,1972-07-08,Sri Lankan,197227667711,,Trincomalee,Shop owner,2016-11-13,Medium,Active
+C00042,Ruwan Dissanayake,1979-12-02,Sri Lankan,197902296643,,Dehiwala,Accountant,2023-05-30,Low,Active
+C00043,Nadeesha Gunawardena,1970-08-15,Sri Lankan,197032301238,,Trincomalee,Tea estate manager,2015-08-21,Medium,Active
+C00044,Chathura Perera,1993-03-18,Sri Lankan,199309241244,,Colombo 07,Teacher,2021-06-24,Low,Active
+C00045,Vani Rajendran,2002-09-22,Sri Lankan,200218939668,N3587483,Batticaloa,Doctor,2014-08-13,Low,Active
+C00046,Buddhika de Silva,1988-06-22,Sri Lankan,198819634415,,Trincomalee,Engineer,2017-07-25,Low,Active
+C00047,Lahiru Weerasinghe,1994-11-05,Sri Lankan,199430045235,N2474161,Dehiwala,Tea estate manager,2019-10-20,Low,Active
+C00048,Chathura Rodrigo,1960-02-08,Sri Lankan,196017042296,,Ratnapura,Retired,2018-12-31,Low,Active
+C00049,Iresha Senanayake,1986-07-16,Sri Lankan,198618053700,,Batticaloa,Civil servant,2023-01-23,Low,Active
+C00050,Arjun Thambiah,2003-12-06,Sri Lankan,200316915446,,Moratuwa,Hotel manager,2016-10-09,Low,Active
+C00051,Dilani Rodrigo,1969-01-22,Sri Lankan,196906435115,N8685037,Trincomalee,Civil servant,2021-12-19,Low,Active
+C00052,Sajith Abeysekera,1981-10-02,Sri Lankan,198134882966,,Trincomalee,Garment exporter,2020-12-16,Low,Active
+C00053,Nadeesha Bandara,2003-02-27,Sri Lankan,200300635003,,Galle,Shop owner,2024-04-03,Low,Active
+C00054,Kavitha Krishnan,1987-09-13,Sri Lankan,198700704914,,Trincomalee,Engineer,2019-06-29,Low,Active
+C00055,Hasini Senanayake,1986-01-05,Sri Lankan,198604172845,,Matara,Garment exporter,2018-01-09,Low,Active
+C00056,Ayesha Ismail,1964-09-07,Sri Lankan,196434522384,,Colombo 05,Doctor,2012-04-03,High,Active
+C00057,Nimal Herath,1995-03-02,Sri Lankan,199521505829,N9613863,Kandy,Fisheries trader,2021-05-09,Medium,Active
+C00058,Arkady P. Volkanov,1990-11-02,Russian,,R6619082,Galle,Surf school owner,2022-07-23,Medium,Active
+C00059,Dinesh Herath,1988-01-14,Sri Lankan,198801984357,,Colombo 03,Tea estate manager,2019-08-27,Low,Active
+C00060,Chathura Wijesinghe,1962-10-31,Sri Lankan,196215628612,,Moratuwa,Civil servant,2020-03-18,Low,Active
+C00061,Thilini Dissanayake,1990-08-30,Sri Lankan,199024880794,N9550241,Matara,Doctor,2013-06-12,Medium,Active
+C00062,Malsha Bandara,1977-04-22,Sri Lankan,197713269205,,Negombo,Retired,2019-04-17,Low,Active
+C00063,Kasun Karunaratne,1947-08-05,Sri Lankan,194726169019,N4544661,Dehiwala,Hotel manager,2014-05-21,Medium,Active
+C00064,Dinesh Senanayake,1957-04-07,Sri Lankan,195733451380,,Ratnapura,Driver,2018-01-26,Medium,Active
+C00065,Karthik Sivakumar,1958-09-27,Sri Lankan,195834204525,N6022133,Moratuwa,Shop owner,2016-03-28,Low,Active
+C00066,Tharindu Bandara,1976-12-30,Sri Lankan,197635507031,,Trincomalee,Shop owner,2015-02-14,Low,Active
+C00067,Imran Cassim,1993-12-28,Sri Lankan,199326447730,,Colombo 05,Tea estate manager,2021-04-13,Low,Active
+C00068,Nimal Fernando,1990-08-06,Sri Lankan,199004946271,,Ratnapura,Student,2021-02-14,Low,Active
+C00069,Sofia Rossi,1990-02-24,Italian,,B8094080,Trincomalee,Civil servant,2017-10-08,Low,Active
+C00070,Shanika Gunawardena,1965-02-26,Sri Lankan,196519120776,,Moratuwa,Civil servant,2016-06-21,Medium,Active
+C00071,Shifana Ismail,1963-10-08,Sri Lankan,196331163151,N4540890,Ratnapura,Accountant,2021-06-28,Low,Active
+C00072,Chamari Bandara,2000-10-26,Sri Lankan,200010584030,,Negombo,Teacher,2014-08-07,Medium,Active
+C00073,Ramesh Krishnan,2001-11-26,Sri Lankan,200120401248,,Kurunegala,Fisheries trader,2024-04-07,High,Active
+C00074,Dilani Rodrigo,1957-05-18,Sri Lankan,195711447054,,Batticaloa,Retired,2018-02-15,Medium,Active
+C00075,Ruwan de Silva,1995-04-05,Sri Lankan,199523761415,,Moratuwa,Garment exporter,2025-04-20,Low,Active
+C00076,Sunil Samarasinghe,1969-10-09,Sri Lankan,196902209207,,Kurunegala,Doctor,2023-10-14,Medium,Active
+C00077,Zainab Hameed,1996-08-01,Sri Lankan,199627702879,N6342084,Colombo 07,Teacher,2014-06-10,Low,Active
+C00078,Kamal de Silva,1967-11-16,Sri Lankan,196730968264,N6618915,Ratnapura,Shop owner,2014-05-11,Low,Active
+C00079,Nadeesha Ratnayake,1987-01-18,Sri Lankan,198726440975,,Kurunegala,Accountant,2018-11-20,High,Active
+C00080,Gayan Wijesinghe,1955-03-16,Sri Lankan,195524869456,N4666923,Negombo,Student,2025-05-11,Low,Active
+C00081,Chathura Kumara,1971-06-09,Sri Lankan,197113756585,,Batticaloa,Teacher,2012-10-05,Low,Active
+C00082,Lahiru Gunawardena,1992-08-01,Sri Lankan,199230109958,,Kurunegala,Civil servant,2019-12-05,Low,Active
+C00083,Nimal Ratnayake,1982-04-25,Sri Lankan,198210106699,N3835302,Matara,Nurse,2014-06-28,Medium,Active
+C00084,Upul Rodrigo,1948-04-05,Sri Lankan,194806058641,,Colombo 03,Software developer,2020-05-23,Low,Active
+C00085,Ayesha Farook,1948-02-10,Sri Lankan,194833463105,N2528230,Colombo 07,Retired,2022-06-22,Medium,Active
+C00086,Liam O'Connor,2000-06-03,Irish,,A8908490,Galle,Engineer,2013-06-20,Low,Active
+C00087,Shanika Fernando,1997-05-15,Sri Lankan,199727846138,N7593111,Kurunegala,Engineer,2024-04-04,Low,Active
+C00088,Sajith Ekanayake,1994-11-15,Sri Lankan,199409222488,N4344762,Matara,Garment exporter,2017-06-07,Low,Active
+C00089,Sunil Perera,2003-10-25,Sri Lankan,200317709740,,Colombo 07,Doctor,2019-07-24,Low,Active
+C00090,Karthik Krishnan,1987-07-23,Sri Lankan,198709064877,,Colombo 07,Teacher,2023-08-04,Medium,Active
+C00091,Arkadiy Volkanoff,1962-01-29,Ukrainian,,FU349920,Kandy,Retired,2020-07-06,Medium,Active
+C00092,Lahiru de Silva,1975-05-19,Sri Lankan,197535077497,N5232716,Kandy,Engineer,2023-03-03,Low,Active
+C00093,Sajith Samarasinghe,1998-05-08,Sri Lankan,199809240222,,Colombo 03,Teacher,2020-06-17,Medium,Active
+C00094,Sanduni Abeysekera,1986-02-08,Sri Lankan,198608279600,,Trincomalee,Tea estate manager,2019-09-07,Medium,Active
+C00095,Hans Becker,1992-04-27,German,,E7840267,Galle,Teacher,2014-07-15,Low,Active
+C00096,Nimal Weerasinghe,1979-03-13,Sri Lankan,197930115923,N6448583,Kurunegala,Garment exporter,2021-12-18,Low,Active
+C00097,Prakash Thambiah,1984-05-13,Sri Lankan,198412958451,,Negombo,Tea estate manager,2013-07-13,Medium,Active
+C00098,Nimal Gunawardena,1954-02-14,Sri Lankan,195411091626,N7767442,Kandy,Hotel manager,2018-08-25,Medium,Active
+C00099,Dinesh Rodrigo,1979-07-22,Sri Lankan,197920327219,,Galle,Fisheries trader,2019-04-19,Low,Active
+C00100,Pradeep Ratnayake,1968-08-27,Sri Lankan,196809066672,,Ratnapura,Doctor,2024-03-05,Low,Active
+C00101,Nadeesha Abeysekera,1997-01-28,Sri Lankan,199734907756,,Ratnapura,Teacher,2016-05-19,Low,Active
+C00102,Iresha Rodrigo,1982-02-22,Sri Lankan,198226237430,,Moratuwa,Doctor,2025-05-19,Low,Active
+C00103,Nimal Karunaratne,1979-12-13,Sri Lankan,197927056264,,Jaffna,Hotel manager,2023-05-08,Low,Active
+C00104,Kasun Bandara,1947-08-13,Sri Lankan,194725280972,,Moratuwa,Shop owner,2017-06-21,Low,Active
+C00105,Chamari Jayasinghe,1993-12-04,Sri Lankan,199311252106,N6821856,Trincomalee,Driver,2021-10-07,Low,Active
+C00106,Sunil Kumara,1945-04-23,Sri Lankan,194533819750,,Negombo,Engineer,2014-03-17,Low,Active
+C00107,Vani Selvarajah,1994-09-29,Sri Lankan,199406411350,,Colombo 07,Tea estate manager,2014-05-14,Medium,Active
+C00108,Arjun Selvarajah,1994-05-30,Sri Lankan,199404702699,,Negombo,Fisheries trader,2022-06-16,High,Active
+C00109,Chamari Fernando,1987-09-01,Sri Lankan,198720923777,,Colombo 05,Nurse,2013-05-28,Low,Active
+C00110,Mohamed Rizwan Jaleel,1976-05-29,Sri Lankan,197607378971,,Galle,Nurse,2024-03-22,Low,Active
+C00111,Fathima Hameed,1977-09-26,Sri Lankan,197732510849,,Batticaloa,Nurse,2021-09-30,Medium,Active
+C00112,Buddhika Ekanayake,1996-11-21,Sri Lankan,199626923760,,Galle,Teacher,2019-02-27,Low,Active
+C00113,Ruwan Gunawardena,1971-01-12,Sri Lankan,197136395397,,Colombo 07,Software developer,2024-06-16,Low,Active
+C00114,Lakshmi Sivakumar,1954-11-25,Sri Lankan,195410278757,,Ratnapura,Software developer,2023-08-07,Low,Active
+C00115,Hasini Wijesinghe,1983-01-25,Sri Lankan,198334613959,,Moratuwa,Hotel manager,2014-10-02,Low,Active
+C00116,Lahiru Perera,1974-02-09,Sri Lankan,197418350639,,Dehiwala,Nurse,2021-08-28,Medium,Active
+C00117,Iresha Dissanayake,1948-12-13,Sri Lankan,194827771394,,Colombo 05,Garment exporter,2022-10-05,Low,Active
+C00118,Kasun Fernando,1968-02-03,Sri Lankan,196804029999,N7159258,Moratuwa,Doctor,2019-06-03,Low,Active
+C00119,Hasini Fernando,1993-02-19,Sri Lankan,199314916638,N8019061,Kandy,Engineer,2024-02-08,Low,Active
+C00120,Nazeer Rauf,1951-06-12,Sri Lankan,195107157777,,Matara,Student,2013-07-01,Medium,Active
+C00121,Muhammad Faiz Farook,1981-09-09,Sri Lankan,198122624925,,Negombo,Nurse,2012-07-15,Medium,Active
+C00122,Nadeesha Fernando,1993-02-07,Sri Lankan,199303659426,,Negombo,Hotel manager,2015-05-10,Low,Active
+C00123,Thilini Jayasinghe,1945-01-28,Sri Lankan,194506656328,N8751012,Matara,Doctor,2022-09-20,Low,Active
+C00124,A. Volkanov,1979-06-05,Belarusian,,MP4410723,Negombo,Ship chandler,2015-05-19,Medium,Active
+C00125,Ayesha Hameed,1947-10-15,Sri Lankan,194719810100,,Colombo 05,Hotel manager,2015-07-28,Medium,Active
+C00126,Kasun Kumara,1969-10-20,Sri Lankan,196913212167,,Matara,Engineer,2012-03-23,Low,Active
+C00127,Dilani Bandara,1995-01-31,Sri Lankan,199507725452,,Trincomalee,Engineer,2024-03-10,Low,Active
+C00128,Thilini Bandara,1977-07-31,Sri Lankan,197718562089,N3269934,Batticaloa,Nurse,2020-10-02,Low,Active
+C00129,Kavitha Sivakumar,1965-04-22,Sri Lankan,196515719903,N7586718,Dehiwala,Student,2023-12-26,Low,Active
+C00130,Dinesh Dissanayake,1982-03-06,Sri Lankan,198215317163,,Ratnapura,Fisheries trader,2014-04-26,Low,Active
+C00131,Kasun Gunawardena,1984-01-11,Sri Lankan,198427701485,N6287619,Kandy,Teacher,2013-01-22,Medium,Active
+C00132,Gowri Krishnan,1991-09-23,Sri Lankan,199127797766,,Colombo 03,Software developer,2019-02-21,Low,Active
+C00133,Kamal Kumara,1988-11-01,Sri Lankan,198818626457,,Galle,Driver,2024-11-30,Medium,Active
+C00134,Thilini Perera,1952-04-04,Sri Lankan,195222261042,,Colombo 03,Retired,2023-10-09,Low,Active
+C00135,Chamari Senanayake,2004-03-03,Sri Lankan,200406334631,N8091281,Kandy,Retired,2025-06-03,Low,Active
+C00136,Buddhika Liyanage,1945-10-21,Sri Lankan,194524446021,N3219072,Moratuwa,Accountant,2016-08-27,Low,Active
+C00137,Ishara Rodrigo,1983-08-26,Sri Lankan,198322226336,N7306637,Moratuwa,Software developer,2025-07-03,Low,Active
+C00138,Kavitha Thambiah,1996-05-24,Sri Lankan,199616393610,N6548118,Matara,Engineer,2016-10-28,Low,Active
+C00139,Buddhika Ratnayake,1986-04-08,Sri Lankan,198615981559,,Moratuwa,Tea estate manager,2016-05-12,Medium,Active
+C00140,Upul Fernando,1971-01-13,Sri Lankan,197114260868,,Dehiwala,Engineer,2012-12-17,Medium,Active
+C00141,Chamari Herath,1973-03-18,Sri Lankan,197306292497,N3172753,Kandy,Software developer,2020-09-10,Medium,Active
+C00142,Ruwan Perera,1968-10-19,Sri Lankan,196834837133,,Batticaloa,Fisheries trader,2024-12-10,Medium,Active
+C00143,Prakash Rajendran,1991-06-15,Sri Lankan,199128216889,N5469339,Negombo,Teacher,2018-02-20,Medium,Active
+C00144,Malsha Perera,1978-03-21,Sri Lankan,197828700059,N1266937,Ratnapura,Teacher,2016-01-09,Low,Active
+C00145,Oliver Grant,1988-12-02,British,,A2815776,Kurunegala,Garment exporter,2019-01-12,Low,Active
+C00146,Sanduni Fernando,1958-12-26,Sri Lankan,195819259372,N1607188,Galle,Driver,2013-02-20,Low,Active
+C00147,Nazeer Jaleel,1953-08-25,Sri Lankan,195304013778,,Kandy,Software developer,2023-04-18,Low,Active
+C00148,Kamal Fernando,1967-01-04,Sri Lankan,196715700735,,Colombo 03,Teacher,2013-11-16,Low,Active
+C00149,Nazeer Hameed,1984-10-02,Sri Lankan,198405144198,,Colombo 07,Hotel manager,2018-12-09,Low,Active
+C00150,Ahmed Khan,1957-05-29,Pakistani,,X1708853,Matara,Student,2025-04-08,Low,Active
+C00151,Dinesh Abeysekera,1985-04-22,Sri Lankan,198531094666,N3844625,Kandy,Doctor,2014-02-05,Medium,Active
+C00152,Kamal Wickramasinghe,1962-01-26,Sri Lankan,196225089689,,Matara,Civil servant,2023-05-27,Low,Active
+C00153,Meena Rajendran,1957-02-21,Sri Lankan,195715064088,,Trincomalee,Civil servant,2014-10-04,Low,Active
+C00154,Mohamed Rizwan Hameed,1993-11-20,Sri Lankan,199320330121,,Colombo 05,Civil servant,2022-07-23,Medium,Active
+C00155,Rifka Ismail,1958-02-24,Sri Lankan,195823825683,N2528431,Colombo 07,Nurse,2023-03-06,Low,Active
+C00156,Sanduni Karunaratne,1959-06-13,Sri Lankan,195920319851,,Colombo 07,Doctor,2014-08-30,Low,Active
+C00157,Buddhika Wickramasinghe,1960-08-06,Sri Lankan,196036194495,,Trincomalee,Shop owner,2012-07-22,High,Active
+C00158,Pradeep Perera,1959-08-21,Sri Lankan,195935077845,,Jaffna,Teacher,2012-08-09,Medium,Active
+C00159,Chathura Samarasinghe,1955-10-10,Sri Lankan,195534472724,,Galle,Engineer,2020-07-27,Low,Active
+C00160,Lakshmi Nadarajah,1949-11-23,Sri Lankan,194932118770,,Colombo 07,Civil servant,2019-01-06,Low,Active
+C00161,Shifana Ismail,1962-06-17,Sri Lankan,196207261312,,Colombo 03,Retired,2025-04-07,Low,Active
+C00162,Chamari Bandara,1997-10-07,Sri Lankan,199704924954,,Jaffna,Civil servant,2023-06-21,Low,Active
+C00163,Sofia Rossi,1956-06-29,Italian,,R7586784,Batticaloa,Fisheries trader,2013-05-13,Low,Active
+C00164,Nadeesha Kumara,1989-01-09,Sri Lankan,198916504457,N7071940,Colombo 05,Teacher,2019-07-02,Low,Active
+C00165,Shifana Rauf,1988-06-20,Sri Lankan,198833116243,N5531075,Kandy,Accountant,2013-03-08,Low,Active
+C00166,Arkadii P. Volkanov,,Russian,,,Colombo 07,Consultant,2020-03-16,Medium,Active
+C00167,Liam O'Connor,1994-11-24,Irish,,R1267315,Dehiwala,Engineer,2019-08-07,Low,Active
+C00168,Upul Perera,1951-11-04,Sri Lankan,195107523193,,Colombo 07,Engineer,2019-04-14,Low,Active
+C00169,Mei Lin Tan,1955-07-28,Singaporean,,N9921831,Colombo 07,Doctor,2019-12-13,Medium,Active
+C00170,Gayan Perera,1963-12-15,Sri Lankan,196327117466,,Matara,Civil servant,2017-08-15,Medium,Active
+C00171,Prakash Selvarajah,1956-11-06,Sri Lankan,195609522934,,Ratnapura,Garment exporter,2013-06-23,Medium,Active
+C00172,Malsha Weerasinghe,1963-05-16,Sri Lankan,196324951859,N1200203,Jaffna,Nurse,2023-09-17,Medium,Active
+C00173,Dilani Herath,1974-02-28,Sri Lankan,197407299131,,Galle,Hotel manager,2015-11-04,Low,Active
+C00174,Imran Marikar,2001-05-07,Sri Lankan,200132458272,,Colombo 03,Nurse,2013-07-31,Low,Active
+C00175,Gowri Krishnan,1980-02-08,Sri Lankan,198017502774,N7611613,Jaffna,Tea estate manager,2022-06-22,Low,Active
+C00176,Hans Becker,1983-04-28,German,,K4829847,Kandy,Driver,2012-03-29,Low,Active
+C00177,Malsha Abeysekera,1998-12-22,Sri Lankan,199823814322,N7732341,Galle,Nurse,2022-06-11,Medium,Active
+C00178,Kavitha Selvarajah,1949-01-08,Sri Lankan,194901441075,,Kandy,Hotel manager,2018-06-03,Low,Active
+C00179,Nadeesha Liyanage,1945-05-16,Sri Lankan,194530450046,,Negombo,Student,2014-11-10,Medium,Active
+C00180,Sajith Ratnayake,1992-01-05,Sri Lankan,199229456459,N4031537,Colombo 03,Doctor,2018-10-10,Low,Active
+C00181,Iresha Ekanayake,1974-10-22,Sri Lankan,197425511591,N1435435,Dehiwala,Doctor,2023-12-13,Medium,Active
+C00182,Thilini Liyanage,1947-01-04,Sri Lankan,194706621905,,Moratuwa,Tea estate manager,2023-08-11,Low,Active
+C00183,Ahamed Ismail,1983-01-26,Sri Lankan,198326734228,,Kurunegala,Driver,2012-05-18,Medium,Active
+C00184,Ruwan Gunawardena,1958-10-02,Sri Lankan,195803361211,,Galle,Civil servant,2015-03-21,Low,Active
+C00185,Iresha Abeysekera,1963-08-20,Sri Lankan,196322658678,,Colombo 05,Nurse,2020-08-19,Low,Active
+C00186,Ramesh Thambiah,1964-05-13,Sri Lankan,196422784192,,Trincomalee,Civil servant,2014-01-21,Low,Active
+C00187,Gayan Samarasinghe,1960-06-15,Sri Lankan,196001927527,N2221266,Colombo 07,Student,2021-11-07,Low,Active
+C00188,Tharindu Weerasinghe,1997-12-14,Sri Lankan,199704628839,,Dehiwala,Engineer,2021-09-09,Medium,Active
+C00189,Sajith Perera,1988-11-09,Sri Lankan,198834416651,,Dehiwala,Doctor,2015-11-09,Medium,Active
+C00190,Dinesh Wijesinghe,1989-01-16,Sri Lankan,198916564994,,Kandy,Tea estate manager,2020-05-21,Low,Active
+C00191,Ishara Fernando,1971-08-16,Sri Lankan,197136355993,,Galle,Software developer,2014-03-09,Low,Active
+C00192,Thilini Dissanayake,1971-04-10,Sri Lankan,197121104285,,Batticaloa,Civil servant,2012-02-01,High,Active
+C00193,Suresh Sivakumar,1974-07-12,Sri Lankan,197423582766,N9748847,Jaffna,Engineer,2020-02-03,Medium,Active
+C00194,Sanduni de Silva,1955-01-02,Sri Lankan,195519156160,N1488254,Matara,Student,2018-05-17,Low,Active
+C00195,Upul Ekanayake,1951-06-07,Sri Lankan,195121608450,,Colombo 03,Engineer,2016-06-11,Medium,Active
+C00196,Ramesh Thambiah,1975-04-08,Sri Lankan,197515949656,N2710599,Jaffna,Fisheries trader,2013-05-25,Low,Active
+C00197,Dilani de Silva,2000-06-19,Sri Lankan,200002687631,N5877701,Batticaloa,Hotel manager,2022-12-12,Low,Active
+C00198,Fathima Ismail,1959-09-27,Sri Lankan,195932966065,,Ratnapura,Teacher,2012-11-15,Medium,Active
+C00199,Karthik Nadarajah,1951-10-17,Sri Lankan,195124982076,N7416293,Trincomalee,Doctor,2018-05-10,Low,Active
+C00200,Dinesh Dissanayake,1953-08-15,Sri Lankan,195307335211,,Galle,Fisheries trader,2021-12-21,Low,Active
+C00201,Buddhika Wijesinghe,1999-05-28,Sri Lankan,199919047891,,Jaffna,Fisheries trader,2023-05-27,Low,Active
+C00202,Ruwan Kumara,1974-06-05,Sri Lankan,197422309943,,Dehiwala,Civil servant,2021-10-22,Medium,Active
+C00203,Arkadia Volkanova,1993-09-14,Russian,,R5502318,Colombo 05,Graphic designer,2016-10-22,Medium,Active
+C00204,Suresh Ganeshan,1989-05-24,Sri Lankan,198930091852,N7952472,Trincomalee,Civil servant,2019-09-20,Low,Active
+C00205,Sanduni de Silva,1972-07-18,Sri Lankan,197223980222,,Colombo 05,Fisheries trader,2025-12-08,Low,Active
+C00206,Elena Petrova,1969-07-26,Bulgarian,,X8440959,Negombo,Accountant,2018-02-17,Low,Active
+C00207,Nimal Dissanayake,1995-11-15,Sri Lankan,199535735605,N8231455,Moratuwa,Engineer,2024-06-15,Low,Active
+C00208,Nazeer Ismail,1949-02-12,Sri Lankan,194932541159,,Kandy,Engineer,2017-03-03,Low,Active
+C00209,Nazeer Jaleel,1977-05-29,Sri Lankan,197705766998,N8490528,Dehiwala,Software developer,2018-01-24,Low,Active
+C00210,Iresha Herath,1989-06-30,Sri Lankan,198935850839,,Colombo 05,Shop owner,2020-07-28,Low,Active
+C00211,Ruwan Rodrigo,1946-02-21,Sri Lankan,194617316818,,Jaffna,Hotel manager,2015-04-16,High,Active
+C00212,Shifana Jaleel,1977-12-11,Sri Lankan,197731588695,,Colombo 05,Hotel manager,2024-05-27,Low,Active
+C00213,Gayan Samarasinghe,1990-11-27,Sri Lankan,199020787381,N8690586,Matara,Hotel manager,2022-11-27,Low,Active
+C00214,Lahiru Senanayake,1983-06-25,Sri Lankan,198315084036,,Moratuwa,Student,2019-09-27,Low,Active
+C00215,Kasun de Silva,1989-04-25,Sri Lankan,198920124545,N6101443,Matara,Tea estate manager,2021-03-20,Low,Active
+C00216,Ruwan Fernando,1962-11-17,Sri Lankan,196210318205,N2445714,Kurunegala,Shop owner,2013-07-07,Low,Active
+C00217,Kamal Kumara,1974-04-23,Sri Lankan,197427205562,,Kurunegala,Tea estate manager,2015-02-02,Low,Active
+C00218,Gayan de Silva,1972-02-05,Sri Lankan,197201614565,,Moratuwa,Civil servant,2023-05-13,High,Active
+C00219,Buddhika Liyanage,1999-11-04,Sri Lankan,199909818426,,Kurunegala,Hotel manager,2025-01-23,Medium,Active
+C00220,Chamari Jayasinghe,1969-08-31,Sri Lankan,196916775373,N9629835,Kurunegala,Accountant,2018-04-17,Low,Active
+C00221,Anushka Weerasinghe,1972-06-17,Sri Lankan,197210118116,N3773570,Dehiwala,Nurse,2021-01-23,Low,Active
+C00222,Shifana Hameed,1994-05-21,Sri Lankan,199405929670,N8510687,Galle,Nurse,2020-04-21,Low,Active
+C00223,Ramesh Selvarajah,1996-04-05,Sri Lankan,199626720948,,Moratuwa,Accountant,2012-04-21,Low,Active
+C00224,Sunil Liyanage,1962-08-30,Sri Lankan,196210666785,N5864785,Ratnapura,Doctor,2014-09-27,High,Active
+C00225,Dinesh Rodrigo,1971-03-20,Sri Lankan,197119651732,N8908357,Colombo 05,Shop owner,2019-06-28,Medium,Active
+C00226,Nadeesha Senanayake,1971-09-29,Sri Lankan,197103610241,,Trincomalee,Garment exporter,2020-02-25,Low,Active
+C00227,Rifka Ismail,2000-12-29,Sri Lankan,200012146993,,Ratnapura,Doctor,2020-09-11,Low,Active
+C00228,Rifka Cassim,1949-05-08,Sri Lankan,194927752152,,Batticaloa,Nurse,2013-04-30,Low,Active
+C00229,Kamal Perera,2001-07-18,Sri Lankan,200132204736,,Galle,Hotel manager,2021-08-19,Low,Active
+C00230,Tharindu Bandara,1974-06-10,Sri Lankan,197410635049,,Matara,Fisheries trader,2020-08-19,Low,Active
+C00231,Dinesh Herath,1958-05-22,Sri Lankan,195831404367,,Matara,Shop owner,2017-03-06,Low,Active
+C00232,Dinesh Samarasinghe,1963-09-30,Sri Lankan,196300290912,,Batticaloa,Shop owner,2016-12-06,Low,Active
+C00233,Ramesh Nadarajah,1965-12-09,Sri Lankan,196513537143,,Galle,Retired,2015-03-16,Medium,Active
+C00234,Buddhika Senanayake,1995-08-28,Sri Lankan,199531883206,N3782322,Batticaloa,Fisheries trader,2019-11-06,Low,Active
+C00235,Chen Wei,1962-05-20,Chinese,,R2530285,Trincomalee,Accountant,2024-02-11,Low,Active
+C00236,Elena Petrova,1967-02-05,Bulgarian,,P3401907,Moratuwa,Fisheries trader,2024-06-18,Low,Active
+C00237,Suresh Krishnan,1991-10-24,Sri Lankan,199105989448,,Matara,Accountant,2021-04-07,Low,Active
+C00238,Malsha Bandara,1966-05-24,Sri Lankan,196617662011,,Kandy,Tea estate manager,2022-08-13,Low,Active
+C00239,Gayan Fernando,1947-05-22,Sri Lankan,194727650342,,Kurunegala,Tea estate manager,2012-10-19,Medium,Active
+C00240,Shanika Dissanayake,1969-12-01,Sri Lankan,196911655208,,Dehiwala,Teacher,2017-01-27,Low,Active
+C00241,Elena Petrova,1954-03-14,Bulgarian,,E7799758,Colombo 05,Nurse,2017-12-25,Low,Active
+C00242,Ahamed Rauf,1954-03-12,Sri Lankan,195420384699,,Negombo,Tea estate manager,2015-01-20,Low,Active
+C00243,Malsha de Silva,1981-07-04,Sri Lankan,198126966624,,Matara,Garment exporter,2020-01-17,Low,Active
+C00244,Buddhika Perera,1959-02-22,Sri Lankan,195922962345,N2604993,Kandy,Engineer,2024-12-03,Medium,Active
+C00245,Oliver Grant,1979-11-18,British,,B7623133,Batticaloa,Civil servant,2022-01-20,Low,Active
+C00246,Zainab Hameed,1969-01-22,Sri Lankan,196926231539,,Matara,Doctor,2022-10-31,High,Active
+C00247,Arcadi Volcanov,1958-12-03,Moldovan,,B0091442,Matara,Retired,2014-09-01,Medium,Active
+C00248,Ahamed Cassim,1961-12-21,Sri Lankan,196120041146,,Batticaloa,Civil servant,2022-03-10,Medium,Active
+C00249,Pradeep Kumara,1994-03-03,Sri Lankan,199413797693,,Colombo 05,Software developer,2020-06-30,Low,Active
+C00250,Pradeep Dissanayake,1964-07-19,Sri Lankan,196434299296,N7529145,Trincomalee,Hotel manager,2018-04-30,Low,Active
+C00251,Chamari Rodrigo,1972-05-19,Sri Lankan,197204815797,,Moratuwa,Hotel manager,2016-03-29,Low,Active
+C00252,Rifka Marikar,1961-06-29,Sri Lankan,196100487440,,Trincomalee,Nurse,2017-04-08,Low,Active
+C00253,Chathura Abeysekera,1954-04-06,Sri Lankan,195401161217,,Dehiwala,Nurse,2024-12-02,Low,Active
+C00254,Kavitha Nadarajah,2002-12-03,Sri Lankan,200221599128,,Colombo 05,Garment exporter,2017-11-17,Low,Active
+C00255,Upul Kumara,1959-04-07,Sri Lankan,195934856230,,Kurunegala,Nurse,2016-03-12,Medium,Active
+C00256,Sunil Wickramasinghe,1948-08-15,Sri Lankan,194803186068,,Negombo,Civil servant,2023-03-07,Low,Active
+C00257,Ishara Wijesinghe,1982-07-18,Sri Lankan,198221980069,,Negombo,Doctor,2016-02-29,Low,Active
+C00258,Chamari Samarasinghe,1969-06-06,Sri Lankan,196926388272,N1523820,Batticaloa,Hotel manager,2022-11-04,Medium,Active
+C00259,Pradeep Dissanayake,1987-03-28,Sri Lankan,198731349192,,Colombo 07,Nurse,2025-05-23,Low,Active
+C00260,Chamari Rodrigo,1949-01-13,Sri Lankan,194916084513,,Matara,Teacher,2020-01-12,Medium,Active
+C00261,Lahiru Fernando,1999-04-27,Sri Lankan,199915628293,,Kurunegala,Fisheries trader,2023-02-23,Medium,Active
+C00262,Gayan Karunaratne,1976-05-25,Sri Lankan,197602462654,,Kandy,Driver,2017-08-26,Low,Active
+C00263,Ramesh Mahendran,1998-04-28,Sri Lankan,199802569223,,Kurunegala,Civil servant,2021-06-26,Low,Active
+C00264,Thilini Ekanayake,1948-12-22,Sri Lankan,194834375365,,Moratuwa,Doctor,2013-12-08,Medium,Active
+C00265,Ahamed Marikar,1957-01-27,Sri Lankan,195729123918,N8495020,Dehiwala,Retired,2014-05-19,Low,Active
+C00266,Buddhika Herath,1989-05-31,Sri Lankan,198929488306,,Matara,Retired,2012-08-10,Low,Active
+C00267,Rifka Rauf,1959-10-07,Sri Lankan,195932233683,,Dehiwala,Software developer,2017-11-17,Low,Active
+C00268,Ramesh Nadarajah,1982-12-03,Sri Lankan,198214727221,,Dehiwala,Tea estate manager,2013-11-22,Medium,Active
+C00269,Hasini Kumara,1993-11-06,Sri Lankan,199319867464,,Colombo 05,Garment exporter,2015-07-02,Medium,Active
+C00270,Chamari Fernando,1946-06-06,Sri Lankan,194612142617,,Galle,Tea estate manager,2021-10-07,High,Active
+C00271,Tharindu Ekanayake,1947-12-19,Sri Lankan,194725282259,,Ratnapura,Tea estate manager,2023-07-06,Low,Active
+C00272,Kamal de Silva,1988-06-14,Sri Lankan,198800766155,N3256217,Kandy,Shop owner,2020-05-04,Low,Active
+C00273,Ruwan Abeysekera,1950-05-15,Sri Lankan,195025610686,N4961433,Kurunegala,Garment exporter,2012-09-15,Low,Active
+C00274,Gowri Selvarajah,1992-11-13,Sri Lankan,199201990312,N5168682,Kandy,Fisheries trader,2021-08-11,Low,Active
+C00275,Thilini Dissanayake,1953-07-29,Sri Lankan,195310224755,,Dehiwala,Hotel manager,2013-07-06,Low,Active
+C00276,Upul Fernando,1959-06-23,Sri Lankan,195935649708,,Negombo,Engineer,2012-05-10,Low,Active
+C00277,Ayesha Farook,1975-01-29,Sri Lankan,197507871719,N1356423,Kurunegala,Retired,2015-04-22,Medium,Active
+C00278,Dilani Karunaratne,1985-01-03,Sri Lankan,198518291648,N2499997,Kandy,Retired,2013-01-26,Low,Active
+C00279,Thilini Bandara,1979-05-08,Sri Lankan,197902327147,N6662479,Dehiwala,Retired,2024-05-22,Low,Active
+C00280,Nadeesha Gunawardena,1957-04-03,Sri Lankan,195710575894,N6511861,Colombo 05,Teacher,2023-05-14,Medium,Active
+C00281,Anushka Dissanayake,1999-09-12,Sri Lankan,199908216041,,Kandy,Engineer,2013-01-21,Low,Active
+C00282,Nimal Rodrigo,1987-05-08,Sri Lankan,198712593743,,Kurunegala,Student,2017-02-21,Low,Active
+C00283,Hasini Kumara,1980-09-01,Sri Lankan,198010006913,,Jaffna,Software developer,2024-08-18,Medium,Active
+C00284,Priya Ganeshan,1954-02-19,Sri Lankan,195426163745,,Matara,Retired,2015-03-20,High,Active
+C00285,Shifana Cassim,1973-10-07,Sri Lankan,197305555473,,Colombo 05,Engineer,2019-05-03,Low,Active
+C00286,Nazeer Ismail,1955-05-12,Sri Lankan,195513637191,,Matara,Retired,2016-02-23,Low,Active
+C00287,Thilini Gunawardena,1988-10-28,Sri Lankan,198814103799,,Kandy,Student,2017-09-22,Low,Active
+C00288,Arkadi Volkanoff,1971-08-22,Russian,,N4471932,Colombo 07,Import/export consultant,2025-04-09,Medium,Active
+C00289,Fathima Jaleel,1972-09-02,Sri Lankan,197232413387,,Kurunegala,Teacher,2018-10-08,Low,Active
+C00290,Gayan Wickramasinghe,1968-07-04,Sri Lankan,196801838345,,Dehiwala,Nurse,2013-07-06,Medium,Active
+C00291,Sanduni Kumara,1975-11-20,Sri Lankan,197501708496,,Moratuwa,Doctor,2025-04-01,Low,Active
+C00292,Liam O'Connor,1967-03-06,Irish,,N7706513,Matara,Nurse,2020-09-20,Low,Active
+C00293,Arjun Thambiah,1947-12-06,Sri Lankan,194705147683,N8951741,Moratuwa,Tea estate manager,2015-06-22,Low,Active
+C00294,Sajith Fernando,1974-07-24,Sri Lankan,197403114669,,Colombo 03,Driver,2012-07-09,Low,Active
+C00295,Mohamed Rizwan Farook,1989-09-27,Sri Lankan,198933114886,,Kandy,Tea estate manager,2021-12-01,Low,Active
+C00296,Dilani Abeysekera,1946-03-04,Sri Lankan,194606498474,,Colombo 07,Nurse,2025-07-26,Medium,Active
+C00297,Thilini Fernando,1970-06-07,Sri Lankan,197014349032,N5113550,Trincomalee,Engineer,2019-02-24,Medium,Active
+C00298,Upul Wickramasinghe,1947-09-25,Sri Lankan,194721935100,,Colombo 03,Retired,2016-03-25,Low,Active
+C00299,Nadeesha Fernando,1974-08-08,Sri Lankan,197419551493,,Colombo 05,Accountant,2024-08-05,Low,Active
+C00300,Iresha Karunaratne,1979-01-23,Sri Lankan,197934188072,,Batticaloa,Doctor,2015-12-15,Medium,Active
+C00301,Sanduni Wickramasinghe,1969-08-19,Sri Lankan,196905794773,N8851301,Colombo 07,Student,2020-01-24,Low,Active
+C00302,Mohamed Rizwan Ismail,1977-10-12,Sri Lankan,197703004221,,Matara,Accountant,2019-03-02,Medium,Active
+C00303,Dinesh Wickramasinghe,1969-07-04,Sri Lankan,196931758617,,Colombo 03,Tea estate manager,2012-10-31,Medium,Active
+C00304,Nimal Senanayake,1969-04-21,Sri Lankan,196906339038,,Matara,Engineer,2022-07-02,Low,Active
+C00305,Buddhika Herath,1951-10-01,Sri Lankan,195101961711,,Colombo 07,Shop owner,2019-08-16,Low,Active
+C00306,Nazeer Farook,1975-07-08,Sri Lankan,197531908013,N7356975,Moratuwa,Accountant,2024-06-07,Low,Active
+C00307,Chathura Kumara,1958-07-01,Sri Lankan,195833793816,,Colombo 05,Accountant,2018-06-11,Medium,Active
+C00308,Arjun Mahendran,2003-01-23,Sri Lankan,200319444455,N3425750,Negombo,Software developer,2013-03-05,Low,Active
+C00309,Liam O'Connor,1966-07-12,Irish,,R7580714,Jaffna,Accountant,2013-12-30,Medium,Active
+C00310,Ishara Liyanage,1962-02-26,Sri Lankan,196217071338,,Kandy,Nurse,2023-08-19,Low,Active
+C00311,Volkanov Arkadi,1984-07-21,Russian,,R8834106,Colombo 07,Restaurant owner,2014-12-27,Medium,Active
+C00312,Lakshmi Thambiah,1948-10-08,Sri Lankan,194830154496,,Ratnapura,Teacher,2019-07-18,Medium,Active
+C00313,Sajith de Silva,1999-07-14,Sri Lankan,199912113549,,Jaffna,Retired,2015-07-28,Low,Active
+C00314,Rahul Mehta,1968-07-28,Indian,,N2983108,Matara,Driver,2022-11-24,Low,Active
+C00315,Thilini Wickramasinghe,2002-11-19,Sri Lankan,200227243609,,Batticaloa,Software developer,2018-01-04,Low,Active
+C00316,Ahamed Cassim,1962-08-05,Sri Lankan,196219481703,,Colombo 05,Teacher,2025-02-01,High,Active
+C00317,Nimal Wickramasinghe,1984-10-23,Sri Lankan,198423363668,,Moratuwa,Shop owner,2025-10-15,Low,Active
+C00318,Ruwan Karunaratne,1953-01-23,Sri Lankan,195305130714,N4667449,Ratnapura,Garment exporter,2013-11-11,Medium,Active
+C00319,Gayan Wijesinghe,2000-11-23,Sri Lankan,200017433566,,Negombo,Shop owner,2025-10-13,Medium,Active
+C00320,Thilini Liyanage,1994-05-30,Sri Lankan,199421434986,,Colombo 07,Accountant,2012-09-17,Low,Active
+C00321,Gayan Wijesinghe,1961-06-14,Sri Lankan,196119639301,,Ratnapura,Software developer,2024-07-01,Low,Active
+C00322,Sanduni Dissanayake,1951-11-12,Sri Lankan,195128932525,,Matara,Civil servant,2012-04-01,Medium,Active
+C00323,Suresh Ganeshan,1993-10-24,Sri Lankan,199316015456,,Trincomalee,Software developer,2017-03-31,Low,Active
+C00324,Iresha Liyanage,1958-04-10,Sri Lankan,195806388745,,Ratnapura,Engineer,2024-09-11,Low,Active
+C00325,Shanika de Silva,1969-01-15,Sri Lankan,196905403347,N3484391,Moratuwa,Nurse,2015-01-30,Low,Active
+C00326,Dilani Ekanayake,1955-12-19,Sri Lankan,195512503728,,Colombo 07,Fisheries trader,2024-10-06,Low,Active
+C00327,Shanika Dissanayake,1972-10-17,Sri Lankan,197215237254,,Matara,Civil servant,2018-05-23,Low,Active
+C00328,Nadeesha Weerasinghe,1997-06-01,Sri Lankan,199726129644,N5646951,Jaffna,Accountant,2012-06-07,Low,Active
+C00329,Anushka Dissanayake,1945-08-30,Sri Lankan,194504282369,N2636422,Kurunegala,Retired,2014-03-01,Low,Active
+C00330,Dilani Perera,1975-02-17,Sri Lankan,197514521825,,Galle,Civil servant,2018-04-27,Low,Active
+C00331,Chamari Wickramasinghe,1946-04-25,Sri Lankan,194616214145,,Jaffna,Tea estate manager,2023-12-17,Low,Active
+C00332,Chathura Wijesinghe,1996-08-17,Sri Lankan,199613306575,N7708871,Kurunegala,Engineer,2023-12-17,Low,Active
+C00333,Sunil Karunaratne,1994-09-23,Sri Lankan,199426648967,,Batticaloa,Student,2024-06-24,Medium,Active
+C00334,Hasini de Silva,1970-03-20,Sri Lankan,197030864080,,Colombo 05,Teacher,2012-08-04,Low,Active
+C00335,Malsha Wijesinghe,1974-04-02,Sri Lankan,197417271567,,Trincomalee,Student,2012-06-25,Medium,Active
+C00336,Senthil Rajendran,1962-10-27,Sri Lankan,196210218547,,Jaffna,Accountant,2020-10-07,Low,Active
+C00337,Imran Hameed,1981-05-27,Sri Lankan,198120885275,,Negombo,Teacher,2024-05-08,Low,Active
+C00338,Ramesh Ganeshan,1955-05-21,Sri Lankan,195504490058,N2070457,Jaffna,Garment exporter,2018-02-01,Low,Active
+C00339,Tharindu Abeysekera,1998-02-15,Sri Lankan,199802953709,,Kandy,Nurse,2022-06-06,Low,Active
+C00340,Sunil Samarasinghe,1960-07-31,Sri Lankan,196007562250,N5380886,Dehiwala,Accountant,2014-07-20,Low,Active
+C00341,Nadeesha Liyanage,1991-08-09,Sri Lankan,199121561454,N7500445,Galle,Shop owner,2015-10-29,Medium,Active
+C00342,Nimal Rodrigo,1973-04-12,Sri Lankan,197304580148,,Jaffna,Fisheries trader,2022-09-28,Low,Active
+C00343,Dilani Ratnayake,1960-08-25,Sri Lankan,196029616202,N2186612,Kurunegala,Hotel manager,2012-01-23,Low,Active
+C00344,Ruwan Abeysekera,1976-12-04,Sri Lankan,197605475406,,Negombo,Driver,2012-11-21,Medium,Active
+C00345,Hasini Gunawardena,1994-05-05,Sri Lankan,199413188565,N4619475,Colombo 03,Nurse,2016-06-12,Low,Active
+C00346,Iresha Ratnayake,1992-07-20,Sri Lankan,199218481804,N5940744,Negombo,Accountant,2012-06-02,Medium,Active
+C00347,Shanika Samarasinghe,1985-06-06,Sri Lankan,198509155797,N1787368,Colombo 05,Engineer,2013-10-20,Low,Active
+C00348,Thilini Senanayake,1969-10-04,Sri Lankan,196905322189,,Batticaloa,Shop owner,2023-01-04,Low,Active
+C00349,Sanduni Wijesinghe,1992-03-05,Sri Lankan,199209012206,,Moratuwa,Engineer,2020-05-27,Medium,Active
+C00350,Ishara Perera,1991-04-01,Sri Lankan,199127503848,,Moratuwa,Retired,2019-08-29,Medium,Active
+C00351,Tharindu Herath,2002-11-30,Sri Lankan,200216155069,,Colombo 03,Software developer,2015-05-10,Medium,Active
+C00352,Chamari Bandara,1958-05-04,Sri Lankan,195800414992,,Ratnapura,Nurse,2017-10-26,Low,Active
+C00353,Thilini Dissanayake,1959-05-21,Sri Lankan,195914341657,,Jaffna,Accountant,2014-06-12,Low,Active
+C00354,Buddhika Bandara,1957-11-11,Sri Lankan,195726428741,,Galle,Garment exporter,2016-03-18,High,Active
+C00355,Dilani Wickramasinghe,1960-09-06,Sri Lankan,196008666246,N1898952,Kurunegala,Garment exporter,2023-04-01,Low,Active
+C00356,Sanduni Samarasinghe,2003-04-20,Sri Lankan,200302199107,N1211698,Dehiwala,Driver,2016-09-25,Low,Active
+C00357,Malsha Dissanayake,1997-10-08,Sri Lankan,199718332882,N4970436,Batticaloa,Doctor,2019-08-26,Low,Active
+C00358,Anushka de Silva,1983-12-07,Sri Lankan,198336627980,,Colombo 03,Tea estate manager,2012-08-12,Low,Active
+C00359,Arkady Wolkanow,1975-03-30,Polish,,EA2231987,Kandy,Gem trader,2021-08-12,Medium,Active
+C00360,Gayan Karunaratne,1971-07-18,Sri Lankan,197104762852,,Galle,Teacher,2017-07-24,Low,Active
+C00361,Ishara Senanayake,1970-06-06,Sri Lankan,197014318276,,Colombo 05,Student,2017-12-17,Medium,Active
+C00362,Kavitha Krishnan,1979-06-09,Sri Lankan,197929615701,N6665895,Colombo 03,Retired,2023-02-13,Low,Active
+C00363,Sunil Jayasinghe,1964-08-31,Sri Lankan,196413446142,N6108916,Dehiwala,Software developer,2021-08-27,Low,Active
+C00364,Ishara Dissanayake,1953-11-29,Sri Lankan,195322927064,N7659399,Batticaloa,Fisheries trader,2024-12-10,Medium,Active
+C00365,Ruwan Wijesinghe,1990-09-28,Sri Lankan,199017282691,,Kurunegala,Teacher,2017-09-06,Low,Active
+C00366,Nimal Jayasinghe,1979-05-01,Sri Lankan,197910674124,,Colombo 05,Nurse,2019-06-09,Low,Active
+C00367,Kamal de Silva,2002-05-29,Sri Lankan,200224167987,N3557049,Negombo,Retired,2014-04-06,Low,Active
+C00368,Pradeep Wijesinghe,1981-04-13,Sri Lankan,198116070917,,Moratuwa,Teacher,2017-08-08,High,Active
+C00369,Anushka Bandara,1951-10-03,Sri Lankan,195101265300,,Trincomalee,Garment exporter,2022-07-25,Medium,Active
+C00370,Dilani Liyanage,1976-06-12,Sri Lankan,197617936419,,Trincomalee,Civil servant,2024-12-17,Low,Active
+C00371,Imran Ismail,1969-12-24,Sri Lankan,196928715937,N4416477,Batticaloa,Garment exporter,2023-02-23,Low,Active
+C00372,Upul Karunaratne,1951-10-05,Sri Lankan,195111949119,,Galle,Civil servant,2016-12-07,Low,Active
+C00373,Zainab Marikar,1963-03-12,Sri Lankan,196311495343,N1867989,Galle,Doctor,2017-09-17,Low,Active
+C00374,Lahiru Abeysekera,1989-06-09,Sri Lankan,198933386527,N8923852,Colombo 05,Teacher,2018-11-16,Medium,Active
+C00375,Kasun Fernando,1960-04-20,Sri Lankan,196035940540,,Dehiwala,Engineer,2013-06-04,Low,Active
+C00376,Thilini Gunawardena,1952-06-28,Sri Lankan,195233099971,,Moratuwa,Student,2023-10-30,Low,Active
+C00377,Chathura Rodrigo,1984-02-23,Sri Lankan,198420822387,,Trincomalee,Fisheries trader,2016-06-26,Low,Active
+C00378,Karthik Mahendran,1987-08-13,Sri Lankan,198734696531,,Dehiwala,Shop owner,2019-01-13,Medium,Active
+C00379,Igor Volkov,1956-06-26,Russian,,P9842928,Batticaloa,Hotel manager,2015-03-19,Medium,Active
+C00380,Dilani Kumara,1957-02-04,Sri Lankan,195729332976,,Trincomalee,Driver,2019-11-15,Low,Active
+C00381,Chamari Dissanayake,1973-02-18,Sri Lankan,197321287215,,Jaffna,Driver,2017-05-16,Low,Active
+C00382,Malsha Dissanayake,1983-12-11,Sri Lankan,198335861968,,Trincomalee,Retired,2016-07-08,Low,Active
+C00383,Chathura Liyanage,1950-11-30,Sri Lankan,195035410599,,Colombo 05,Doctor,2024-01-20,Low,Active
+C00384,Shifana Rauf,1989-01-03,Sri Lankan,198904760806,N6099393,Colombo 07,Software developer,2012-02-15,High,Active
+C00385,Ruwan Senanayake,1965-03-08,Sri Lankan,196519084463,,Colombo 07,Teacher,2020-09-09,Medium,Active
+C00386,Dinesh Ekanayake,1962-07-16,Sri Lankan,196207055696,N4761191,Moratuwa,Shop owner,2022-05-17,Medium,Active
+C00387,Dinesh Gunawardena,1974-10-31,Sri Lankan,197412969999,,Matara,Civil servant,2019-08-08,Low,Active
+C00388,Muhammad Faiz Ismail,1959-10-22,Sri Lankan,195915924048,,Matara,Fisheries trader,2017-12-26,Low,Active
+C00389,Tharindu Perera,1961-11-25,Sri Lankan,196108518706,,Ratnapura,Teacher,2022-10-07,Low,Active
+C00390,Sunil Kumara,1988-04-05,Sri Lankan,198815462906,,Colombo 03,Student,2012-10-22,Low,Active
+C00391,Chathura Senanayake,1962-01-24,Sri Lankan,196230162005,N3404516,Ratnapura,Hotel manager,2018-07-29,Low,Active
+C00392,Liam O'Connor,1948-10-31,Irish,,B8568705,Colombo 05,Garment exporter,2022-05-28,Low,Active
+C00393,Kasun Senanayake,1981-08-22,Sri Lankan,198133905969,,Trincomalee,Civil servant,2019-07-04,Medium,Active
+C00394,Nimal Karunaratne,1976-04-02,Sri Lankan,197636170658,,Ratnapura,Teacher,2013-07-11,High,Active
+C00395,Malsha de Silva,1968-06-11,Sri Lankan,196800747797,,Dehiwala,Engineer,2017-03-10,Low,Active
+C00396,Lakshmi Ganeshan,1967-03-02,Sri Lankan,196707638644,,Kandy,Shop owner,2016-05-04,Low,Active
+C00397,Sajith Senanayake,1962-01-01,Sri Lankan,196222651572,,Dehiwala,Fisheries trader,2022-11-30,Low,Active
+C00398,Senthil Mahendran,1977-04-09,Sri Lankan,197700119461,,Trincomalee,Retired,2016-12-18,Low,Active
+C00399,Ramesh Nadarajah,1958-05-29,Sri Lankan,195815406841,,Matara,Fisheries trader,2015-05-06,Low,Active
+C00400,Thilini Herath,1972-08-19,Sri Lankan,197222167210,,Kurunegala,Driver,2016-03-23,Low,Active
+C00401,Kasun Abeysekera,1978-08-21,Sri Lankan,197813502567,,Colombo 07,Nurse,2016-01-05,Low,Active
+C00402,Arkadi Volkhanov,2001-05-09,Kazakh,,N1129384,Colombo 02,Student,2012-09-28,Medium,Active
+C00403,Chamari de Silva,2002-02-18,Sri Lankan,200210175878,,Galle,Engineer,2018-07-24,Low,Active
+C00404,Priya Mahendran,1973-05-01,Sri Lankan,197332109763,,Ratnapura,Tea estate manager,2019-03-08,Medium,Active
+C00405,Suresh Rajendran,1995-12-02,Sri Lankan,199513434018,,Colombo 07,Software developer,2021-02-28,Low,Active
+C00406,Ruwan Jayasinghe,1981-06-14,Sri Lankan,198121471161,,Ratnapura,Tea estate manager,2020-01-04,Low,Active
+C00407,Arjun Thambiah,1997-06-11,Sri Lankan,199728482402,,Matara,Fisheries trader,2013-04-13,Medium,Active
+C00408,Karthik Krishnan,2001-07-28,Sri Lankan,200127238588,,Dehiwala,Tea estate manager,2015-03-16,Low,Active
+C00409,Sanduni Wickramasinghe,1984-01-13,Sri Lankan,198413443635,,Jaffna,Software developer,2013-04-06,Medium,Active
+C00410,Tharindu Abeysekera,1999-01-01,Sri Lankan,199923292185,,Jaffna,Engineer,2023-01-01,Medium,Active
+C00411,Tharindu Abeysekera,1969-04-07,Sri Lankan,196923669059,,Dehiwala,Hotel manager,2024-10-24,Low,Active
+C00412,Arjun Krishnan,1958-07-20,Sri Lankan,195806086859,,Dehiwala,Accountant,2024-10-02,Medium,Active
+C00413,Muhammad Faiz Hameed,1960-03-02,Sri Lankan,196012486988,,Kandy,Hotel manager,2019-10-27,Low,Active
+C00414,Iresha Senanayake,1964-07-25,Sri Lankan,196417089787,,Colombo 03,Shop owner,2020-04-10,Low,Active
+C00415,Pradeep Samarasinghe,1989-09-17,Sri Lankan,198923150065,,Moratuwa,Fisheries trader,2014-12-11,Low,Active
+C00416,Thilini Senanayake,1960-05-26,Sri Lankan,196022293593,,Colombo 05,Driver,2020-04-12,Medium,Active
+C00417,Dilani Senanayake,1946-12-30,Sri Lankan,194603120273,,Batticaloa,Accountant,2021-12-24,Low,Active
+C00418,Malsha Weerasinghe,1984-08-13,Sri Lankan,198414647489,,Negombo,Software developer,2016-06-19,High,Active
+C00419,Nadeesha Ekanayake,1962-06-08,Sri Lankan,196231173127,N2894388,Batticaloa,Engineer,2012-08-02,Low,Active
+C00420,Upul Kumara,1997-11-01,Sri Lankan,199712112670,,Kandy,Teacher,2013-06-06,Medium,Active
+C00421,Upul Wijesinghe,1992-11-20,Sri Lankan,199205906231,N7485481,Negombo,Shop owner,2020-05-26,Medium,Active
+C00422,Tharindu Weerasinghe,1975-06-28,Sri Lankan,197508105972,N3205807,Kandy,Shop owner,2016-06-18,Low,Active
+C00423,Natalia Orlova,1985-05-30,Ukrainian,,N1262152,Kurunegala,Nurse,2019-06-07,Medium,Active
+C00424,Dilani Rodrigo,1987-08-12,Sri Lankan,198716459278,N9231395,Kandy,Accountant,2012-05-11,Low,Active
+C00425,Ruwan Perera,1946-09-02,Sri Lankan,194614546597,,Jaffna,Civil servant,2013-11-07,Low,Active
+C00426,Nadeesha Abeysekera,1989-08-11,Sri Lankan,198922567413,N8678625,Negombo,Student,2023-08-03,Low,Active
+C00427,Sofia Rossi,1949-03-24,Italian,,N8682720,Negombo,Garment exporter,2017-08-22,Low,Active
+C00428,Rifka Rauf,1998-07-24,Sri Lankan,199824241844,N8854820,Jaffna,Tea estate manager,2014-12-02,Medium,Active
+C00429,Ishara Wijesinghe,1971-02-07,Sri Lankan,197124033138,,Kurunegala,Teacher,2015-11-16,Low,Active
+C00430,Shanika Bandara,1956-10-17,Sri Lankan,195626508357,,Negombo,Student,2024-06-02,Low,Active
+C00431,Shanika Wickramasinghe,1998-11-09,Sri Lankan,199813083423,,Kandy,Tea estate manager,2012-04-11,Low,Active
+C00432,Dinesh Gunawardena,1991-10-14,Sri Lankan,199101133972,,Kurunegala,Tea estate manager,2021-09-23,High,Active
+C00433,Ishara Herath,1961-05-05,Sri Lankan,196105101136,N6529943,Colombo 05,Tea estate manager,2015-03-11,Low,Active
+C00434,Chathura Wickramasinghe,1979-10-17,Sri Lankan,197900971370,N2356955,Ratnapura,Fisheries trader,2013-02-28,Low,Active
+C00435,Lahiru Ratnayake,1945-08-17,Sri Lankan,194534903559,,Colombo 07,Driver,2015-03-21,Low,Active
+C00436,Lahiru Wickramasinghe,1957-02-13,Sri Lankan,195720531218,,Ratnapura,Software developer,2012-03-03,Low,Active
+C00437,Gayan Rodrigo,1994-08-21,Sri Lankan,199414007622,,Kurunegala,Nurse,2015-10-27,Medium,Active
+C00438,Sajith Senanayake,1982-09-21,Sri Lankan,198209499451,,Batticaloa,Teacher,2015-02-08,Low,Active
+C00439,Priya Krishnan,1969-03-19,Sri Lankan,196924463946,,Moratuwa,Accountant,2021-06-30,Low,Active
+C00440,Dilani Wijesinghe,1976-08-05,Sri Lankan,197608095079,,Negombo,Software developer,2014-03-07,High,Active
+C00441,Ahamed Cassim,1999-04-18,Sri Lankan,199929401552,,Kurunegala,Tea estate manager,2017-03-29,Low,Active
+C00442,Dilani Fernando,1994-12-04,Sri Lankan,199420322163,N5145062,Galle,Software developer,2022-11-04,Medium,Active
+C00443,Tharindu Senanayake,1956-01-09,Sri Lankan,195622831337,,Colombo 03,Tea estate manager,2017-12-23,Low,Active
+C00444,Priya Selvarajah,1971-12-09,Sri Lankan,197100569375,N4418266,Kandy,Garment exporter,2016-07-03,Medium,Active
+C00445,Kavitha Sivakumar,2001-01-09,Sri Lankan,200124184921,N5411226,Dehiwala,Teacher,2017-04-15,High,Active
+C00446,Nimal Bandara,1973-07-08,Sri Lankan,197335878788,,Galle,Teacher,2014-02-14,Low,Active
+C00447,Sanduni Rodrigo,1997-04-20,Sri Lankan,199732079714,,Kurunegala,Garment exporter,2012-06-25,Low,Active
+C00448,Thilini de Silva,1950-05-13,Sri Lankan,195020136310,,Kurunegala,Retired,2021-09-24,Low,Active
+C00449,Hasini Wickramasinghe,1946-10-03,Sri Lankan,194616656621,,Colombo 03,Driver,2014-10-22,Low,Active
+C00450,Priya Krishnan,1972-03-04,Sri Lankan,197210884836,,Colombo 05,Fisheries trader,2020-04-10,Low,Active
+C00451,Kamal Bandara,1987-07-07,Sri Lankan,198712597658,,Colombo 07,Teacher,2024-04-19,Medium,Active
+C00452,Upul Herath,1983-09-26,Sri Lankan,198323722988,,Colombo 03,Accountant,2023-03-03,Low,Active
+C00453,Dmitri Sokolov,1946-06-26,Russian,,A5218296,Trincomalee,Retired,2025-06-19,Low,Active
+C00454,Buddhika Liyanage,1965-06-06,Sri Lankan,196507165087,,Dehiwala,Driver,2013-06-10,Medium,Active
+C00455,Arkadi Petrov Volkanov,1971-03-02,Russian,,R9902517,Colombo 03,Diving instructor,2014-01-08,Medium,Active
+C00456,Zainab Marikar,1965-12-05,Sri Lankan,196507345780,,Negombo,Tea estate manager,2017-08-27,Low,Active
+C00457,Gowri Krishnan,1964-02-03,Sri Lankan,196402495713,,Jaffna,Student,2021-11-01,Low,Active
+C00458,Prakash Krishnan,1954-05-27,Sri Lankan,195434966414,,Dehiwala,Engineer,2013-05-30,Medium,Active
+C00459,Tharindu Wickramasinghe,1981-09-04,Sri Lankan,198118517737,,Colombo 03,Nurse,2014-04-24,Low,Active
+C00460,Ramesh Thambiah,2004-03-27,Sri Lankan,200431043273,,Dehiwala,Engineer,2012-10-14,Low,Active
+C00461,Gayan Gunawardena,1975-03-08,Sri Lankan,197502832508,N4269311,Trincomalee,Hotel manager,2018-09-18,Medium,Active
+C00462,Sajith Wijesinghe,1960-10-28,Sri Lankan,196036080667,,Jaffna,Tea estate manager,2015-07-06,Medium,Active
+C00463,Chamari Wickramasinghe,1998-11-12,Sri Lankan,199811096112,,Colombo 05,Tea estate manager,2025-05-25,Low,Active
+C00464,Nadeesha Herath,1984-02-24,Sri Lankan,198415783459,,Batticaloa,Engineer,2012-11-11,Medium,Active
+C00465,Dinesh Rodrigo,1980-03-13,Sri Lankan,198031828205,,Jaffna,Civil servant,2019-05-16,Low,Active
+C00466,Prakash Mahendran,1956-04-11,Sri Lankan,195614404025,,Matara,Teacher,2022-03-04,Low,Active
+C00467,Igor Volkov,1966-03-11,Russian,,B2852713,Galle,Retired,2013-12-21,Low,Active
+C00468,Upul Karunaratne,1967-01-05,Sri Lankan,196706484910,,Negombo,Student,2012-10-24,Low,Active
+C00469,Sunil Kumara,1985-10-27,Sri Lankan,198510624561,N3556508,Kurunegala,Doctor,2018-11-08,Low,Active
+C00470,Ishara Fernando,1988-11-22,Sri Lankan,198833176686,N3738288,Batticaloa,Student,2018-05-06,Low,Active
+C00471,Upul Liyanage,2004-10-16,Sri Lankan,200420909265,,Dehiwala,Driver,2022-06-08,Low,Active
+C00472,Ishara Senanayake,1970-06-30,Sri Lankan,197014707069,,Kurunegala,Retired,2021-04-23,Low,Active
+C00473,Tharindu Senanayake,2003-01-22,Sri Lankan,200329909157,,Dehiwala,Driver,2025-02-19,Low,Active
+C00474,Mei Lin Tan,1948-02-15,Singaporean,,E6687453,Matara,Hotel manager,2025-11-11,High,Active
+C00475,Nimal Liyanage,1950-11-10,Sri Lankan,195017451421,N6923291,Trincomalee,Tea estate manager,2017-07-04,Low,Active
+C00476,Shanika Herath,1955-06-28,Sri Lankan,195531994454,,Trincomalee,Accountant,2012-09-10,Medium,Active
+C00477,Nadeesha Dissanayake,1995-03-20,Sri Lankan,199533506432,,Dehiwala,Hotel manager,2019-02-05,Low,Active
+C00478,Dilani Senanayake,1990-08-31,Sri Lankan,199007538526,,Kandy,Shop owner,2019-05-13,Low,Active
+C00479,Vani Nadarajah,1975-07-31,Sri Lankan,197505229636,N9568284,Negombo,Engineer,2014-06-19,Low,Active
+C00480,Ishara Jayasinghe,2001-05-26,Sri Lankan,200118774026,,Batticaloa,Doctor,2015-06-23,Low,Active
+C00481,Ishara Samarasinghe,1954-03-09,Sri Lankan,195434935378,,Kandy,Fisheries trader,2023-10-06,Medium,Active
+C00482,Mohamed Rizwan Marikar,2002-02-12,Sri Lankan,200202911116,,Colombo 05,Civil servant,2018-06-20,Low,Active
+C00483,Hasini Senanayake,1974-10-10,Sri Lankan,197400219351,,Ratnapura,Shop owner,2019-10-09,Low,Active
+C00484,Kamal Kumara,1973-06-11,Sri Lankan,197316434146,,Negombo,Garment exporter,2019-02-20,Low,Active
+C00485,Prakash Nadarajah,1994-06-08,Sri Lankan,199416615395,,Colombo 03,Software developer,2016-11-05,Low,Active
+C00486,Karthik Krishnan,1965-03-07,Sri Lankan,196520162400,N1955353,Galle,Retired,2019-03-04,Low,Active
+C00487,Elena Petrova,1961-02-24,Bulgarian,,B8786700,Trincomalee,Fisheries trader,2015-05-15,Low,Active
+C00488,Iresha Herath,1992-04-14,Sri Lankan,199217763354,,Negombo,Hotel manager,2017-12-01,Medium,Active
+C00489,Prakash Rajendran,1948-03-04,Sri Lankan,194822045881,N9734747,Negombo,Teacher,2012-11-23,Low,Active
+C00490,Hans Becker,1957-10-26,German,,K9036480,Colombo 05,Nurse,2019-09-27,Low,Active
+C00491,Pradeep Herath,1974-07-31,Sri Lankan,197410820160,,Kandy,Fisheries trader,2018-06-26,Low,Active
+C00492,Malsha Ekanayake,1957-10-16,Sri Lankan,195716309102,N3226118,Colombo 07,Retired,2018-04-07,Low,Active
+C00493,Gayan Weerasinghe,2002-07-27,Sri Lankan,200235794144,,Batticaloa,Student,2014-05-11,Low,Active
+C00494,Rifka Hameed,1979-05-26,Sri Lankan,197901300045,N5483611,Ratnapura,Fisheries trader,2023-10-19,Low,Active
+C00495,Dilani Senanayake,2002-11-21,Sri Lankan,200200614467,,Trincomalee,Garment exporter,2022-10-23,Medium,Active
+C00496,Hasini Weerasinghe,1982-05-30,Sri Lankan,198211722949,N6075513,Galle,Fisheries trader,2014-02-02,Medium,Active
+C00497,Nimal Wijesinghe,1975-06-30,Sri Lankan,197506463467,N8165435,Trincomalee,Hotel manager,2015-10-04,Low,Active
+C00498,Suresh Thambiah,1946-12-27,Sri Lankan,194630581941,,Kurunegala,Nurse,2014-03-01,Medium,Active
+C00499,Sunil Fernando,1949-11-14,Sri Lankan,194927610498,,Moratuwa,Fisheries trader,2019-09-25,Low,Active
+C00500,Lahiru Dissanayake,1957-08-21,Sri Lankan,195710187540,N2070998,Ratnapura,Accountant,2014-02-03,Low,Active
