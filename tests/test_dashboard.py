@@ -129,6 +129,47 @@ def test_a_duplicate_notice_says_it_was_already_processed():
     assert any(first in w.value for w in _runs_page().warning)
 
 
+# ---------------------------------------------------------------- inbox watcher
+
+def _watcher_on() -> None:
+    config.WATCHER_HEARTBEAT.write_text(db.now(), encoding="utf-8")
+
+
+def _two_runs() -> AppTest:
+    """The runs page showing RUN-A, then RUN-B started by the inbox watcher after it loaded."""
+    db.execute("INSERT INTO runs (run_id, status, started_at) VALUES ('RUN-A', 'COMPLETED', ?)", (db.now(),))
+    at = _runs_page()
+    time.sleep(0.01)
+    db.execute("INSERT INTO runs (run_id, status, started_at, source) VALUES ('RUN-B', 'COMPLETED', ?, 'inbox')",
+               (db.now(),))
+    return at
+
+
+def test_with_the_watcher_on_an_empty_runs_page_mentions_the_inbox():
+    _watcher_on()
+    try:
+        assert any("drop one in the inbox" in i.value for i in _runs_page().info)
+    finally:
+        config.WATCHER_HEARTBEAT.unlink(missing_ok=True)
+
+
+def test_the_runs_page_follows_a_run_the_watcher_starts():
+    at = _two_runs()
+    at.session_state["follow_run"] = "RUN-B"
+    at.run()
+    assert not at.exception
+    assert at.selectbox(key="run_pick").value == "RUN-B"
+
+
+def test_an_officer_looking_at_an_older_run_gets_a_toast_instead():
+    at = _two_runs()
+    at.session_state["new_run_toast"] = "RUN-B"
+    at.run()
+    assert not at.exception
+    assert at.selectbox(key="run_pick").value == "RUN-A"
+    assert any("RUN-B" in t.value for t in at.toast)
+
+
 # ---------------------------------------------------------------- manual intake
 
 def test_officer_enters_an_unreadable_designation_and_the_run_continues():

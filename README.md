@@ -24,7 +24,20 @@ Command line, no dashboard:
 python -m clearmatch.run --notice data/notices/fiu_2026_014_volkanov.txt --backend agent_sdk
 python -m clearmatch.run --notice data/notices/fiu_2026_015_unreadable.txt --backend mock   # escalates at intake
 python -m clearmatch.eval --runs 2 --backend agent_sdk                                       # answer key, twice
+python -m clearmatch.watch --backend agent_sdk                                               # inbox watcher
 ```
+
+### Inbox watcher
+
+`python -m clearmatch.watch` checks `runtime/incoming/` every 5 seconds and starts a run for each `.txt` notice
+dropped there, oldest first, with no one pressing a button. A notice moves to `runtime/inbox/` once its run
+starts, so it is never picked up twice. It waits in the folder while another run is live, while the kill switch is
+on, and for 2 seconds after its last change (a file still being copied is not read half-written). The watcher and the
+dashboard claim a run in one database statement, so they never start two at once. `--once` processes what is waiting
+and exits. Set `CLEARMATCH_INCOMING_DIR` to watch another folder, such as a shared drive. Runs it starts show
+*from the inbox* on the Runs page, and the sidebar shows whether a watcher is on. While it is on, an open Runs page
+checks every 3 seconds and switches to a run the watcher starts; an officer looking at an older run gets a
+notification instead.
 
 Three backends run the same flow:
 
@@ -135,6 +148,7 @@ By default only names, token counts and costs are sent: prompts, KYC data and to
 | [clearmatch/observe.py](clearmatch/observe.py) | LangSmith tracing: spans, llm runs with token usage and cost |
 | [clearmatch/agent.py](clearmatch/agent.py) | Orchestrator and per-alert agent loop |
 | [clearmatch/run.py](clearmatch/run.py) | Command line |
+| [clearmatch/watch.py](clearmatch/watch.py) | Inbox watcher: starts a run for each notice dropped in the incoming folder |
 | [clearmatch/eval.py](clearmatch/eval.py) | Scores runs against `data/answer_key.json` |
 | [clearmatch/cases.py](clearmatch/cases.py) | Officer case work: queue, decisions, what would resolve a case, FIU report draft |
 | [app.py](app.py) | Streamlit entry point: shared sidebar and page navigation |
@@ -160,7 +174,8 @@ ClearMatch/
 
 ## Notes
 
-- Received notices are copied into `runtime/inbox/`; `data/notices/` holds only the sample notices.
+- Received notices are copied into `runtime/inbox/`; `data/notices/` holds only the sample notices. Drop a notice
+  in `runtime/incoming/` instead to have the inbox watcher pick it up.
 - Dates of birth are normalised to `YYYY-MM-DD`. One that cannot be read is stored blank, so every hit
   escalates instead of clearing; a swapped day and month, or one day apart, also escalates.
 - Inside OneDrive the database and kill flag live in `%LOCALAPPDATA%\ClearMatch\runtime`, because

@@ -213,6 +213,20 @@ def start_blocker() -> str | None:
     return None
 
 
+def claim_run(run_id: str, backend: str, source: str) -> bool:
+    """Create the run as STARTING unless another run is live or the kill switch is on.
+
+    One statement, so the dashboard and the inbox watcher (separate processes) cannot both start a run.
+    """
+    if llm.kill_requested():
+        return False
+    marks = ",".join("?" * len(LIVE_STATUSES))
+    db.execute("INSERT INTO runs (run_id, mode, status, started_at, source) SELECT ?,?,?,?,? "
+               f"WHERE NOT EXISTS (SELECT 1 FROM runs WHERE status IN ({marks}))",
+               (run_id, config.BACKEND_LABELS[backend], "STARTING", db.now(), source, *LIVE_STATUSES))
+    return db.fetch_one("SELECT 1 AS ok FROM runs WHERE run_id = ?", (run_id,)) is not None
+
+
 def sweep_stale_runs(idle_minutes: int = 10) -> list[str]:
     """Fail runs that stopped making progress (their process died) and send their open alerts to a human."""
     cutoff = datetime.now(timezone.utc) - timedelta(minutes=idle_minutes)

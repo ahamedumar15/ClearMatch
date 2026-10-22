@@ -35,8 +35,7 @@ RUN_STATUS = {
 EXTRACTED_FIELD = {"primary_name": "name", "aliases": "also known as", "dob": "date of birth",
                    "id_numbers": "ID numbers", "reference": "designation reference"}
 
-ACTOR = {"agent": "Agent", "system": "System", "operator": "Operator"}
-
+ACTOR = {"agent": "Agent", "system": "System", "operator": "Operator", "inbox_watcher": "Inbox watcher"}
 
 def alert_status(code: str | None) -> str:
     return ALERT_STATUS.get(code or "", (code or "-").replace("_", " ").capitalize())

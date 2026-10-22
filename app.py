@@ -10,7 +10,7 @@ from datetime import datetime
 
 import streamlit as st
 
-from clearmatch import agent, cases, config, db, observe
+from clearmatch import agent, cases, config, db, observe, watch
 from clearmatch.agent import run_designation
 
 st.set_page_config(page_title="ClearMatch", page_icon=":material/policy:", layout="wide")
@@ -22,13 +22,14 @@ RUNS_PAGE = "clearmatch/ui/pages/runs.py"
 WATCHLIST_PAGE = "clearmatch/ui/pages/watchlist.py"
 
 
-def start_run(notice_path, backend: str) -> str:
+def start_run(notice_path, backend: str) -> str | None:
+    """Start a run in the background; None if another run (perhaps the inbox watcher's) got there first."""
+    run_id = f"RUN-{datetime.now():%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:4]}"
+    if not agent.claim_run(run_id, backend, "dashboard"):
+        return None
     config.INBOX_DIR.mkdir(parents=True, exist_ok=True)
     arrived = config.INBOX_DIR / f"{datetime.now():%Y%m%d-%H%M%S}_{notice_path.name}"
     shutil.copy(notice_path, arrived)
-    run_id = f"RUN-{datetime.now():%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:4]}"
-    db.execute("INSERT INTO runs (run_id, mode, status, started_at) VALUES (?,?,?,?)",
-               (run_id, config.BACKEND_LABELS[backend], "STARTING", db.now()))
     # In-process thread: the Anthropic SDK is imported once with the app, not on every run.
     # A failure is recorded on the run row (status FAILED, note) by run_designation itself.
     threading.Thread(target=_run_quietly, args=(str(arrived), backend, run_id), daemon=True).start()
@@ -66,10 +67,14 @@ with st.sidebar:
     notice = st.selectbox("FIU notice to receive", notices, format_func=lambda p: p.name)
     blocker = agent.start_blocker()
     if st.button("Receive notice and run agent", type="primary", width="stretch", disabled=bool(blocker)):
-        st.session_state.run_pick = start_run(notice, backend)
-        st.switch_page(RUNS_PAGE)
+        started = start_run(notice, backend)
+        if started:
+            st.session_state.run_pick = started
+            st.switch_page(RUNS_PAGE)
+        st.caption(agent.start_blocker() or "Another run started first. Try again.")
     elif blocker:
         st.caption(blocker)
+    st.caption(watch.status_line())
 
     if config.KILL_FILE.exists():
         st.error("Kill switch is ON. Model calls are blocked.")

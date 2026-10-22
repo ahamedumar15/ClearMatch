@@ -5,7 +5,7 @@ import traceback
 import pandas as pd
 import streamlit as st
 
-from clearmatch import agent, cases, db
+from clearmatch import agent, cases, db, watch
 from clearmatch.ui import case_view, labels
 from clearmatch.ui import workflow_view as wf
 
@@ -15,14 +15,35 @@ RUN_BADGE = {"RUNNING": "blue", "STARTING": "blue", "COMPLETED": "green", "KILLE
 st.header("Runs")
 marks = ",".join("?" * len(cases.AWAITING_OFFICER))
 runs = db.fetch_all(
-    "SELECT r.run_id, r.status, r.mode, r.started_at, r.notice_file, "
+    "SELECT r.run_id, r.status, r.mode, r.started_at, r.notice_file, r.source, "
     f"(SELECT COUNT(*) FROM alerts a WHERE a.run_id = r.run_id AND a.status IN ({marks})) AS awaiting "
     "FROM runs r ORDER BY r.started_at DESC", cases.AWAITING_OFFICER)
+watcher_on = watch.is_on()
+
+
+def watch_for_new_runs(newest: str | None) -> None:
+    """While the inbox watcher is on, reload when it starts a run. Follow it if the newest run was on screen."""
+    latest = db.fetch_one("SELECT run_id FROM runs ORDER BY started_at DESC LIMIT 1")
+    if latest and latest["run_id"] != newest:
+        if newest is None or st.session_state.get("run_pick") == newest:
+            st.session_state.follow_run = latest["run_id"]
+        else:
+            st.session_state.new_run_toast = latest["run_id"]
+        st.rerun(scope="app")
+
+
 if not runs:
-    st.info("No runs yet. Pick an FIU notice in the sidebar and press **Receive notice and run agent**.")
+    st.info("No runs yet. Pick an FIU notice in the sidebar and press **Receive notice and run agent**"
+            + (", or drop one in the inbox." if watcher_on else "."))
+    if watcher_on:
+        st.fragment(run_every=3)(watch_for_new_runs)(None)
     st.stop()
 
 run_ids = [r["run_id"] for r in runs]
+if st.session_state.get("follow_run") in run_ids:  # set before the selectbox exists, so Streamlit allows it
+    st.session_state.run_pick = st.session_state.pop("follow_run")
+if st.session_state.get("new_run_toast") in run_ids:
+    st.toast(f"New run from the inbox: {st.session_state.pop('new_run_toast')}", icon=":material/inbox:")
 if st.session_state.get("run_pick") not in run_ids:
     st.session_state.run_pick = run_ids[0]
 by_id = {r["run_id"]: r for r in runs}
@@ -30,6 +51,7 @@ run_id = st.selectbox(
     "Run", run_ids, key="run_pick",
     format_func=lambda r: f"{by_id[r]['notice_file'] or r}  ·  {labels.when(by_id[r]['started_at'])}  ·  "
                           f"{labels.run_status(by_id[r]['status'])}"
+                          + ("  ·  from the inbox" if by_id[r]["source"] == "inbox" else "")
                           + (f"  ·  {by_id[r]['awaiting']} awaiting officer" if by_id[r]["awaiting"] else ""))
 
 
@@ -172,3 +194,5 @@ def live_view(run_id: str) -> None:
 _live = by_id[run_id]["status"] in agent.LIVE_STATUSES
 st.session_state.polling = _live
 (st.fragment(run_every=2)(live_view) if _live else st.fragment(live_view))(run_id)
+if not _live and watcher_on:  # a live run already refreshes the page, and no other run can start meanwhile
+    st.fragment(run_every=3)(watch_for_new_runs)(run_ids[0])

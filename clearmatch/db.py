@@ -27,7 +27,8 @@ CREATE TABLE IF NOT EXISTS watchlist (
 CREATE TABLE IF NOT EXISTS runs (
     run_id TEXT PRIMARY KEY, notice_file TEXT, mode TEXT, status TEXT, started_at TEXT,
     finished_at TEXT, notice_received TEXT, list_updated TEXT, rescreen_done TEXT,
-    recommendation_submitted TEXT, customers_screened INTEGER, entry_id TEXT, note TEXT, trace_url TEXT
+    recommendation_submitted TEXT, customers_screened INTEGER, entry_id TEXT, note TEXT, trace_url TEXT,
+    source TEXT
 );
 CREATE TABLE IF NOT EXISTS alerts (
     alert_id TEXT PRIMARY KEY, run_id TEXT, customer_id TEXT, entry_id TEXT, customer_name TEXT,
@@ -78,6 +79,8 @@ def init_db(reset: bool = False) -> None:
         run_cols = {r[1] for r in conn.execute("PRAGMA table_info(runs)")}
         if "trace_url" not in run_cols:  # databases created before LangSmith links existed
             conn.execute("ALTER TABLE runs ADD COLUMN trace_url TEXT")
+        if "source" not in run_cols:  # databases created before the inbox watcher existed
+            conn.execute("ALTER TABLE runs ADD COLUMN source TEXT")
         if conn.execute("SELECT COUNT(*) FROM customers").fetchone()[0] == 0:
             if not config.CUSTOMERS_CSV.exists():
                 raise FileNotFoundError(

@@ -215,6 +215,7 @@ def describe(event: str, detail: dict) -> tuple[str, str]:
         return f"Could not {event[11:].replace('_', ' ')}: {detail.get('error', '')}", RED
     note = lambda d: f": {d['note']}" if d.get("note") else ""  # noqa: E731
     text = {
+        "notice_picked_up": lambda d: (f"Picked up from the inbox: {d.get('file')}", NAVY),
         "notice_received": lambda d: (f"FIU notice received: {d.get('file')}", NAVY),
         "intake_extracted": lambda d: (f"Read the designation of {d.get('primary_name') or 'no one'} "
                                        f"(confidence {d.get('parse_confidence')})", PURPLE),

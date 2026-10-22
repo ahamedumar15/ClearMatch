@@ -46,6 +46,12 @@ DB_PATH = RUNTIME_DIR / "clearmatch.db"
 KILL_FILE = RUNTIME_DIR / "KILL"
 INBOX_DIR = RUNTIME_DIR / "inbox"  # notices as they arrive (runtime state, not sample data)
 
+# Inbox watcher: notices dropped here start a run by themselves, then move to INBOX_DIR.
+INCOMING_DIR = Path(os.environ.get("CLEARMATCH_INCOMING_DIR") or RUNTIME_DIR / "incoming")
+WATCHER_HEARTBEAT = RUNTIME_DIR / "WATCHER"  # the watcher's last check, shown on the dashboard
+WATCH_INTERVAL_S = float(os.environ.get("CLEARMATCH_WATCH_INTERVAL_S", "5"))
+WATCH_SETTLE_S = 2.0  # a file changed more recently than this may still be being written
+
 # Models: Haiku for extraction and routine alerts, Sonnet for ambiguous or matching alerts.
 HAIKU = "claude-haiku-5-5"
 SONNET = "claude-sonnet-5-5"
