@@ -12,6 +12,7 @@ import streamlit as st
 
 from clearmatch import agent, cases, config, db, observe, watch
 from clearmatch.agent import run_designation
+from clearmatch.graph import service as graph_service
 
 st.set_page_config(page_title="ClearMatch", page_icon=":material/policy:", layout="wide")
 db.init_db()
@@ -20,6 +21,7 @@ agent.sweep_stale_runs()  # a run whose process died must not block new runs or 
 QUEUE_PAGE = "clearmatch/ui/pages/queue.py"
 RUNS_PAGE = "clearmatch/ui/pages/runs.py"
 WATCHLIST_PAGE = "clearmatch/ui/pages/watchlist.py"
+GRAPH_PAGE = "clearmatch/ui/pages/graph.py"
 
 
 def start_run(notice_path, backend: str) -> str | None:
@@ -52,6 +54,8 @@ with st.sidebar:
     st.text_input("Compliance Officer (your name)", key="officer", placeholder="Required to decide alerts")
     st.metric("Awaiting a Compliance Officer", len(cases.officer_queue()),
               help="Freeze recommendations and escalations, all runs")
+    st.metric("Graph findings to review", len(graph_service.findings(statuses=graph_service.FINDING_AWAITING[:2])),
+              help="Potential relationships found in the records, awaiting an officer. Separate from alerts.")
 
     st.divider()
     backend_names = {"agent_sdk": "Live: Claude Agent SDK (OAuth token)", "api": "Live: Anthropic API key",
@@ -107,5 +111,6 @@ with st.sidebar:
 st.navigation([
     st.Page(QUEUE_PAGE, title="Officer queue", icon=":material/inbox:", default=True),
     st.Page(RUNS_PAGE, title="Runs", icon=":material/play_circle:"),
+    st.Page(GRAPH_PAGE, title="Graph Intelligence", icon=":material/hub:"),
     st.Page(WATCHLIST_PAGE, title="Watchlist", icon=":material/list_alt:"),
 ]).run()

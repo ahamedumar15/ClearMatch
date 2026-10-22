@@ -7,10 +7,11 @@ import csv
 import json
 import sqlite3
 import threading
-from contextlib import closing
+from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 
 from . import config
+from .graph.schema import SCHEMA as GRAPH_SCHEMA
 
 _write_lock = threading.Lock()
 
@@ -75,7 +76,7 @@ def init_db(reset: bool = False) -> None:
             if path.exists():
                 path.unlink()
     with _write_lock, closing(connect()) as conn:
-        conn.executescript(SCHEMA)
+        conn.executescript(SCHEMA + GRAPH_SCHEMA)
         run_cols = {r[1] for r in conn.execute("PRAGMA table_info(runs)")}
         if "trace_url" not in run_cols:  # databases created before LangSmith links existed
             conn.execute("ALTER TABLE runs ADD COLUMN trace_url TEXT")
@@ -108,6 +109,21 @@ def init_db(reset: bool = False) -> None:
                     ),
                 )
         conn.commit()
+    from .graph import demo  # late import: the graph package uses this module
+
+    demo.ensure_fixture()
+
+
+@contextmanager
+def transaction():
+    """One connection, committed on success and rolled back on error, holding this process's write lock."""
+    with _write_lock, closing(connect()) as conn:
+        try:
+            yield conn
+            conn.commit()
+        except BaseException:
+            conn.rollback()
+            raise
 
 
 def execute(sql: str, params: tuple | list = ()) -> int:

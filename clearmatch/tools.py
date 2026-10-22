@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from . import config, db
+from .graph import service as graph
 from .matching import best_name_score, compare_identifiers, expected_decision, has_hard_conflict, normalise_dob
 
 DECISIONS = ["CLEAR", "ESCALATE", "RECOMMEND_FREEZE"]
@@ -55,13 +56,24 @@ def update_watchlist(entry: dict, source_notice: str, run_id: str) -> str:
 
 # ---------------------------------------------------------------- Stage 2: re-screen (zero tokens)
 
-def rescreen_customers(entry_id: str, run_id: str, threshold: float = config.MATCH_THRESHOLD) -> dict:
-    """Fuzzy-match every customer against the new entry and open an alert for each hit."""
+SCREEN_BATCH = 100
+
+
+def rescreen_customers(entry_id: str, run_id: str, threshold: float = config.MATCH_THRESHOLD,
+                       on_batch=None) -> dict:
+    """Fuzzy-match every customer against the new entry and open an alert for each hit.
+
+    on_batch(done, total, hits) is called at the start (done 0), after every SCREEN_BATCH customers, and at the end.
+    """
     entry = get_sanctions_entry(entry_id)
     names = [entry["primary_name"], *entry["aliases"]]
     customers = db.fetch_all("SELECT * FROM customers ORDER BY customer_id")
     alerts = []
-    for c in customers:
+    if on_batch:
+        on_batch(0, len(customers), 0)
+    for i, c in enumerate(customers, 1):
+        if on_batch and (i % SCREEN_BATCH == 0 or i == len(customers)):
+            on_batch(i, len(customers), len(alerts))
         score, matched = best_name_score(c["full_name"], names)
         if score < threshold:
             continue
@@ -133,6 +145,7 @@ def write_decision(alert_id: str, decision: str, reason: str, evidence: list[str
     db.audit(run_id, "agent", "decision_written",
              {"decision": decision, "reason": reason, "risk_score": risk, "identifier_check": cmp,
               "policy_override": override}, alert_id=alert_id)
+    graph.alert_decided(alert_id, "agent")
     msg = f"Decision {decision} recorded for {alert_id}."
     if override:
         msg = override
@@ -149,6 +162,7 @@ def submit_for_approval(alert_id: str, run_id: str) -> dict:
     db.update_alert(alert_id, status="PENDING_APPROVAL", submitted_at=ts)
     db.update_run(run_id, recommendation_submitted=ts)
     db.audit(run_id, "agent", "submitted_for_approval", {"status": "PENDING_APPROVAL"}, alert_id=alert_id)
+    graph.alert_decided(alert_id, "agent")
     return {"ok": True, "message": f"{alert_id} is PENDING_APPROVAL in the Compliance Officer queue."}
 
 
@@ -161,6 +175,7 @@ def finalize_alert(alert_id: str, run_id: str, *, spent_usd: float, turns: int,
         db.update_alert(alert_id, decision="ESCALATE", status="ESCALATED", reason=reason, risk_score=50,
                         evidence=json.dumps([]), decided_at=db.now())
         db.audit(run_id, "system", "auto_escalated", {"reason": reason}, alert_id=alert_id)
+        graph.alert_decided(alert_id, "system")
     elif row["status"] == "AWAITING_SUBMISSION":
         submit_for_approval(alert_id, run_id)
         db.audit(run_id, "system", "submitted_on_agent_behalf", None, alert_id=alert_id)

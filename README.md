@@ -79,8 +79,9 @@ switch is on. A run whose process died is failed on the next dashboard load, and
 
 | Page | Shows |
 | --- | --- |
-| **Officer queue** (landing page) | Every alert waiting for an officer, across all runs: freeze recommendations first, then the longest waiting. Open a case to decide it |
+| **Officer queue** (landing page) | Every alert waiting for an officer, across all runs: freeze recommendations first, then the longest waiting. Open a case to decide it. A second tab holds relationship findings from the graph |
 | **Runs** | Each notice received: the 5-step pipeline live, a safety band (kill switch, agents stopped by a limit), name-hit cards, a live activity feed, the alerts table, any case, and the run's audit trail in plain language |
+| **Graph Intelligence** | How the designated person connects to customers through relationship records, live during a run |
 | **Watchlist** | Every designated person screened against, newest first |
 
 A case shows the customer and the designated person side by side, one row per field (name, date of birth, ID
@@ -117,6 +118,123 @@ refused if the alert changed since the page loaded (a stale page or a second off
 
 An approved freeze marks the customer's account `Frozen`. Every decision is written to the audit trail.
 
+## Graph Intelligence
+
+The **Graph Intelligence** page shows how a designated person connects to customers through companies, directors,
+accounts and payments. It updates while a run is in progress. All relationship data is synthetic, and a path is a
+lead for an officer to review, not evidence of wrongdoing, ownership, control or a sanctions breach.
+
+### See the graph grow
+
+```powershell
+streamlit run app.py
+```
+
+1. In the sidebar, pick **Mock: no model calls** (no credentials or network needed).
+2. Open **Graph Intelligence**.
+3. Press **Receive notice and run agent** with `fiu_2026_014_volkanov.txt`. A run that is already processed ends as
+   *Already processed*; use **Admin → Reset all demo data** first to run it again.
+
+The page refreshes every second (`CLEARMATCH_GRAPH_POLL_S`) while the run is live. The canvas adds new nodes and
+relationships in the order the run produced them, without reloading. The designation appears first, then registry
+matches, name-screening hits, the relationship paths to four customers, the findings, and the agent's decisions. A
+mock run finishes in about a second, so on the mock backend most of the growth is the staggered fade-in. A live
+backend run takes about a minute. The run reaches the graph through the same steps whether it was started from the
+sidebar, the inbox watcher or `python -m clearmatch.run`.
+
+On the page:
+
+- **Canvas:** pan, zoom and drag. Select an entity or relationship for its details, sources, change history and
+  cases. **Expand** adds an entity's direct relationships, **Focus selection** hides everything more than two steps
+  away, and **Fit** / **Reset layout** reframe the view. Once you pan or zoom, live updates stop moving the view.
+- **View options:** search by name or ID, filter by entity and relationship type, and toggle evidence nodes,
+  unverified links, transactions and animation. Reduced-motion settings are respected.
+- **Tabs:** *Live timeline* (the run's events; select a row to show its entity), *Findings* (filter, sort and open
+  one), *Path inspector* (the best-evidenced paths between any two entities, explained step by step), and *Data
+  quality* (possible duplicates, conflicting ownership filings, stale records, relationships with no source).
+
+The look: each entity type has its own icon, gradient and halo (designated person red, customers blue,
+organisations violet, accounts teal, transactions amber, evidence grey). Each relationship is a curve that blends
+from its source's colour into its target's. How a relationship is known is shown by the line pattern (solid
+evidenced, dashed inferred, dotted unverified, red dashed disputed) and a mark on its label, never by colour alone.
+
+### The synthetic scenario
+
+[clearmatch/graph/demo.py](clearmatch/graph/demo.py) holds an invented corporate registry, accounts and payments
+around existing synthetic customers, and loads with the database (again after a demo reset). Every record cites a
+synthetic source:
+
+| Customer | How the records link them | Finding |
+| --- | --- | --- |
+| C00407 | Registry person (DOB and passport agree with the designation) owns 70% of Northgate, which owns 80% of Bluewater, which the customer co-owns | Indirect ownership; indicative 70% × 80% = 56% |
+| C00444 | Director of the same company as the registry person, on a 2022 filing | Common director; stale record, conflicting ownership filings |
+| C00481 | Paid USD 48,000 into Northgate's account | Shared counterparty, 6 steps |
+| C00148 | Declared a share in a company whose director is recorded only as "A. Volkanov" | Incomplete evidence: name-only match, unverified share |
+| C00259 | Shares only an address with that company | None: a shared address alone links no one |
+| C00185 | Director of an unconnected company | None |
+
+### How it works
+
+New dependency: `networkx>=3.4` (in `requirements.txt`); `pip install -r requirements.txt` picks it up.
+
+| Module | Purpose |
+| --- | --- |
+| [clearmatch/graph/schema.py](clearmatch/graph/schema.py) | Typed nodes, edges and evidence, their validation, and the SQLite tables |
+| [clearmatch/graph/store.py](clearmatch/graph/store.py) | Idempotent upserts with a change log, review status with version checks, ordered events with a cursor |
+| [clearmatch/graph/demo.py](clearmatch/graph/demo.py) | The deterministic synthetic fixture |
+| [clearmatch/graph/traversal.py](clearmatch/graph/traversal.py) | NetworkX: bounded neighbourhoods, components, evidence-ranked simple paths |
+| [clearmatch/graph/analysis.py](clearmatch/graph/analysis.py) | Findings, ownership chains, signals, staleness, conflicts, duplicate candidates. No model calls |
+| [clearmatch/graph/service.py](clearmatch/graph/service.py) | Hooks the pipeline and officer workflow call; the finding lifecycle |
+| [clearmatch/graph/payload.py](clearmatch/graph/payload.py) | Bounded, KYC-free payloads for the browser |
+| [clearmatch/ui/pages/graph.py](clearmatch/ui/pages/graph.py), [finding_view.py](clearmatch/ui/finding_view.py), [graph_canvas.py](clearmatch/ui/graph_canvas.py) | The page, a finding as a case, the canvas component |
+| [clearmatch/ui/graph_component/](clearmatch/ui/graph_component) | The canvas: `graph.js` and Cytoscape.js 3.30.4, bundled locally (MIT, licence alongside). No CDN at runtime |
+
+- **Storage:** six tables in the existing SQLite database (`graph_nodes`, `graph_edges`, `graph_evidence`,
+  `graph_events`, `graph_findings`, `graph_changes`). They are created with `CREATE TABLE IF NOT EXISTS` on start, so an
+  existing database gains them without losing anything. Stable IDs (`CUS-C00288`, `ORG-0001`, `DSP-<reference>`),
+  unique keys and change-only upserts mean a retried run adds no duplicate nodes, edges, events or findings.
+- **Live events:** the pipeline writes an event as each step happens. The steps are notice received, read and
+  validated; designation recorded; screening started, then progress every 100 customers; each name hit;
+  relationships, evidence and paths found; findings created and sent for review; agent and officer decisions; and the
+  run's end, including runs that fail or are interrupted. Each event has a sequence number, so the page reads them in
+  order and never twice.
+- **Analysis:** after screening, a bounded search (`CLEARMATCH_GRAPH_MAX_DEPTH`, default 6 steps) starts from the
+  designated person. It must first pass through a registry person matched with the screening engine's rules: matching
+  DOB or ID gives an evidenced link, name only an unverified one, and clearly different identifiers no link. It never
+  runs through name-screening hits, dismissed records or shared addresses. One finding per customer uses the
+  best-evidenced path; other paths are counted but never added together. Ownership is multiplied along one documented
+  chain only, and is not calculated when a percentage is missing or the filings disagree.
+- **Provenance:** every relationship cites an evidence record: its source reference, an excerpt, a SHA-256 hash of the
+  source text, its date and whether it is synthetic. The notice's evidence hashes the whole notice. Every change to a
+  node, relationship, evidence record, review status or finding is kept in `graph_changes`.
+- **Findings reach officers:** in the **Officer queue** (*Relationship findings* tab), in the sidebar count, and on the
+  graph page. A named officer can confirm the relationship is supported, request more information, escalate for
+  investigation or dismiss, always with a reason. Decisions are refused if the finding changed since the page loaded.
+  Each is audited, and the canvas, timeline and findings update straight away.
+
+Safety rules the code enforces (tests in [tests/test_graph.py](tests/test_graph.py)):
+
+- **No freezing:** the graph cannot freeze an account; there is no such function. Only the existing alert approval can.
+- **Alerts untouched:** a graph finding never changes a screening alert or its safeguards, and dismissing one leaves
+  the customer's alerts as they were.
+- **Failures are visible:** a graph failure is printed and audited as `graph_error` and shown on the timeline.
+  Screening and triage carry on without it.
+- **Kill switch:** it stops the relationship search. Findings already created stay open for an officer, and an
+  interrupted run never marks anything resolved.
+- **No KYC in the browser:** the browser gets IDs, short labels, types and statuses only. The entity panel shows a
+  customer's account facts, not identity documents. LangSmith receives span names and run IDs only.
+
+Limitations:
+
+- The relationship records are a synthetic fixture. There is no connector to a real corporate registry or payment
+  system.
+- Live updates are polled every second, not pushed.
+- The browser receives the run's bounded graph (at most 300 entities) on each refresh and applies only the
+  difference. That is fine at demo scale and has not been measured at production scale.
+- Findings are found once, right after screening. Records added later are not re-checked against old designations.
+- Ownership figures are indicative. They are not legal ownership or control determinations, and they do not
+  aggregate several paths.
+
 ## Observability: LangSmith
 
 Set `LANGSMITH_API_KEY` in `.env` (with `LANGSMITH_TRACING=true`, project `clearmatch` by default).
@@ -151,6 +269,7 @@ By default only names, token counts and costs are sent: prompts, KYC data and to
 | [clearmatch/watch.py](clearmatch/watch.py) | Inbox watcher: starts a run for each notice dropped in the incoming folder |
 | [clearmatch/eval.py](clearmatch/eval.py) | Scores runs against `data/answer_key.json` |
 | [clearmatch/cases.py](clearmatch/cases.py) | Officer case work: queue, decisions, what would resolve a case, FIU report draft |
+| [clearmatch/graph/](clearmatch/graph) | Graph intelligence: relationship records, live events, findings (see Graph Intelligence) |
 | [app.py](app.py) | Streamlit entry point: shared sidebar and page navigation |
 | [clearmatch/ui/pages/](clearmatch/ui/pages) | Pages: officer queue, runs, watchlist |
 | [clearmatch/ui/case_view.py](clearmatch/ui/case_view.py) | One case: side-by-side comparison, reasoning, officer decision |

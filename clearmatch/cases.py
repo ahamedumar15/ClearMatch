@@ -7,6 +7,7 @@ import os
 from datetime import datetime, timezone
 
 from . import db
+from .graph import service as graph
 from .matching import compare_identifiers
 
 # action -> (statuses it may act on, resulting status, note required)
@@ -40,6 +41,7 @@ def officer_decide(alert_id: str, action: str, *, officer: str, note: str) -> di
                               approved_at=db.now()):
         raise ValueError(f"{alert_id} is no longer awaiting this decision; reload to see its current status")
     db.audit(alert["run_id"], officer, f"officer_{action}", {"note": note, "status": new_status}, alert_id=alert_id)
+    graph.alert_decided(alert_id, officer)
     if new_status == "FREEZE_APPROVED":
         db.execute("UPDATE customers SET account_status = 'Frozen' WHERE customer_id = ?", (alert["customer_id"],))
         db.audit(alert["run_id"], officer, "account_frozen", {"customer_id": alert["customer_id"]}, alert_id=alert_id)

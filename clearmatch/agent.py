@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 import anthropic
 
 from . import config, db, llm, observe, tools
+from .graph import service as graph
 from .matching import normalise_dob, verify_extraction
 
 INTAKE_SYSTEM = """You extract the designated individual from an FIU sanctions notice for a bank's screening watchlist.
@@ -247,6 +248,7 @@ def sweep_stale_runs(idle_minutes: int = 10) -> list[str]:
                                  stop_note=note)
         db.update_run(run["run_id"], status="FAILED", note=note, finished_at=db.now())
         db.audit(run["run_id"], "system", "run_interrupted", {"idle_minutes": idle_minutes})
+        graph.run_finished(run["run_id"], "FAILED", note)
         swept.append(run["run_id"])
     return swept
 
@@ -281,8 +283,10 @@ def _run_designation(notice_path: str | None, backend: str, run_id: str, allow_d
         notice = tools.get_list_update(notice_path)
         db.update_run(run_id, notice_file=notice["file"], notice_received=db.now())
         db.audit(run_id, "agent", "notice_received", {"file": notice["file"]})
+        graph.notice_received(run_id, notice["file"])
 
         entry = intake(client, backend, notice, run_id, run_budget)
+        graph.notice_parsed(run_id, entry)
         if entry is None:
             status, note = "ESCALATED_INTAKE", "Notice could not be parsed with confidence; sent to a human"
             return run_id
@@ -290,12 +294,14 @@ def _run_designation(notice_path: str | None, backend: str, run_id: str, allow_d
         if unverified:
             # A misread DOB or ID could clear the designated person, so nothing unverified reaches the watchlist.
             db.audit(run_id, "agent", "intake_unverified", {"fields": unverified})
+            graph.notice_validated(run_id, False, unverified)
             status, note = ("AWAITING_CONFIRMATION",
                             "Some details read from the notice could not be found in it; an officer must confirm them")
             return run_id
         db.audit(run_id, "agent", "intake_verified", None)
+        graph.notice_validated(run_id, True)
         status, note = _screen_and_triage(run_id, entry, notice["file"], backend, client, run_budget,
-                                          allow_duplicate=allow_duplicate)
+                                          allow_duplicate=allow_duplicate, source_text=notice["text"])
     except llm.KillSwitch:
         status, note = "KILLED", "Kill switch pressed before triage"
     except Exception as e:
@@ -305,6 +311,7 @@ def _run_designation(notice_path: str | None, backend: str, run_id: str, allow_d
         db.update_run(run_id, status=status, note=note, finished_at=db.now())
         db.audit(run_id, "agent", "run_finished",
                  {"status": status, "note": note, "spent_usd": round(run_budget.spent, 6)})
+        graph.run_finished(run_id, status, note)
     return run_id
 
 
@@ -319,7 +326,8 @@ def _prior_run(reference: str, run_id: str) -> str | None:
 
 
 def _screen_and_triage(run_id: str, entry: dict, notice_file: str, backend: str, client,
-                       run_budget: llm.Budget, allow_duplicate: bool = False) -> tuple[str, str | None]:
+                       run_budget: llm.Budget, allow_duplicate: bool = False,
+                       source_text: str = "") -> tuple[str, str | None]:
     """Watchlist, re-screen and triage for an extracted (or officer-entered) designation. Returns (status, note)."""
     prior = None if allow_duplicate else _prior_run(entry.get("reference", ""), run_id)
     if prior:
@@ -328,12 +336,23 @@ def _screen_and_triage(run_id: str, entry: dict, notice_file: str, backend: str,
 
     entry_id = tools.update_watchlist(entry, notice_file, run_id)
     db.update_run(run_id, list_updated=db.now(), entry_id=entry_id)
+    graph.designation_added(run_id, entry_id, source_text)
+
+    def on_batch(done: int, total: int, hits: int) -> None:
+        if done == 0:
+            graph.screening_started(run_id, total)
+        else:
+            graph.screening_progress(run_id, done, total, hits)
 
     with observe.span("rescreen", "tool", inputs={"entry_id": entry_id, "threshold": config.MATCH_THRESHOLD}) as span:
-        screen = tools.rescreen_customers(entry_id, run_id)
+        screen = tools.rescreen_customers(entry_id, run_id, on_batch=on_batch)
         observe.set_outputs(span, {"customers_screened": screen["customers_screened"], "tokens": 0,
                                    "hits": [f"{a['customer_id']} {a['customer_name']}" for a in screen["alerts"]]})
     db.update_run(run_id, rescreen_done=db.now(), customers_screened=screen["customers_screened"])
+    for alert in screen["alerts"]:
+        graph.customer_matched(run_id, alert)
+    # Relationship findings come from stored records, not from the name hits, and go to an officer separately.
+    graph.analyse(run_id, entry_id)
 
     with observe.span("triage", inputs={"alerts": len(screen["alerts"]), "backend": backend}):
         if backend == "agent_sdk":
@@ -423,4 +442,5 @@ def continue_after_manual_intake(run_id: str, entry: dict, backend: str) -> str:
             db.update_run(run_id, status=status, note=note, finished_at=db.now())
             db.audit(run_id, "agent", "run_finished",
                      {"status": status, "note": note, "spent_usd": round(run_budget.spent, 6)})
+            graph.run_finished(run_id, status, note)
     return run_id

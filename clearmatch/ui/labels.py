@@ -35,7 +35,23 @@ RUN_STATUS = {
 EXTRACTED_FIELD = {"primary_name": "name", "aliases": "also known as", "dob": "date of birth",
                    "id_numbers": "ID numbers", "reference": "designation reference"}
 
-ACTOR = {"agent": "Agent", "system": "System", "operator": "Operator", "inbox_watcher": "Inbox watcher"}
+ACTOR = {"agent": "Agent", "system": "System", "operator": "Operator", "inbox_watcher": "Inbox watcher",
+         "graph": "Graph analysis"}
+
+# Graph findings: a potential relationship for an officer to review, separate from screening alerts.
+FINDING_STATUS = {
+    "OPEN": "Awaiting review",
+    "INFO_REQUESTED": "Information requested",
+    "CONFIRMED": "Relationship confirmed",
+    "DISMISSED": "Dismissed",
+    "ESCALATED": "Escalated for investigation",
+}
+EVIDENCE_COMPLETENESS = {"complete": "Every link cited", "incomplete": "Some links unverified",
+                         "disputed": "A link is disputed"}
+
+
+def finding_status(code: str | None) -> str:
+    return FINDING_STATUS.get(code or "", (code or "-").replace("_", " ").capitalize())
 
 def alert_status(code: str | None) -> str:
     return ALERT_STATUS.get(code or "", (code or "-").replace("_", " ").capitalize())

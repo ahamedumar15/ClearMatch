@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClearMatch graph canvas</title>
+<style>
+  :root {
+    --fg: #e8ecf4; --muted: #9aa5b8; --line: rgba(148, 163, 184, .22);
+    --glass: rgba(15, 20, 34, .62); --glass-line: rgba(255, 255, 255, .09);
+    --base: #070b14; --grid: rgba(255, 255, 255, .045);
+    --wash-1: rgba(99, 102, 241, .20); --wash-2: rgba(20, 184, 166, .13); --wash-3: rgba(236, 72, 153, .10);
+    --wash-4: rgba(245, 158, 11, .07);
+  }
+  :root[data-theme="light"] {
+    --fg: #1e293b; --muted: #5b6577; --line: rgba(15, 23, 42, .14);
+    --glass: rgba(255, 255, 255, .72); --glass-line: rgba(15, 23, 42, .08);
+    --base: #f6f8fc; --grid: rgba(15, 23, 42, .06);
+    --wash-1: rgba(99, 102, 241, .10); --wash-2: rgba(20, 184, 166, .08); --wash-3: rgba(236, 72, 153, .06);
+    --wash-4: rgba(245, 158, 11, .05);
+  }
+  html, body { margin: 0; padding: 0; background: transparent; color: var(--fg);
+    font: 13px/1.4 Inter, "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  #wrap { position: relative; border-radius: 14px; overflow: hidden; isolation: isolate;
+    border: 1px solid var(--line);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .02) inset, 0 18px 48px -24px rgba(0, 0, 0, .55);
+    background:
+      radial-gradient(1100px 520px at 12% 8%, var(--wash-1), transparent 60%),
+      radial-gradient(900px 520px at 92% 88%, var(--wash-2), transparent 62%),
+      radial-gradient(700px 420px at 78% 12%, var(--wash-3), transparent 60%),
+      radial-gradient(600px 380px at 20% 92%, var(--wash-4), transparent 60%),
+      var(--base); }
+  /* a faint dot grid under the graph */
+  #wrap::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image: radial-gradient(var(--grid) 1px, transparent 1.2px); background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); }
+  /* a thin colour seam along the top edge */
+  #wrap::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 3; pointer-events: none;
+    background: linear-gradient(90deg, #ff4d4d, #9b6bff 30%, #4f8dff 55%, #2dd4bf 78%, #fbbf24); opacity: .75; }
+  #cy { position: relative; z-index: 1; width: 100%; height: 600px; }
+  .glass { background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(10px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%); }
+  .bar { position: absolute; top: 12px; left: 12px; display: flex; gap: 4px; padding: 4px; border-radius: 10px; z-index: 2; }
+  .bar button { font: inherit; font-size: 12px; font-weight: 500; color: var(--fg); background: transparent;
+    border: 1px solid transparent; border-radius: 7px; padding: 5px 11px; cursor: pointer; letter-spacing: .01em; }
+  .bar button:hover { background: rgba(127, 140, 170, .16); }
+  .bar button:focus-visible { outline: 2px solid #7aa7ff; outline-offset: 1px; }
+  .bar button[aria-pressed="true"] { background: rgba(79, 141, 255, .22); border-color: rgba(79, 141, 255, .5); }
+  #legend { position: absolute; right: 12px; bottom: 12px; z-index: 2; border-radius: 10px; padding: 7px 11px;
+    font-size: 11.5px; max-width: 320px; }
+  #legend summary { cursor: pointer; color: var(--muted); font-weight: 500; }
+  #legend .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 14px; margin-top: 7px; }
+  #legend .row { display: flex; align-items: center; gap: 7px; }
+  #legend .types { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
+  #legend .sw { width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center;
+    justify-content: center; flex: none; box-shadow: 0 0 9px var(--glow);
+    background: radial-gradient(circle at 35% 30%, var(--a), var(--b)); }
+  #legend .ln { width: 28px; height: 0; display: inline-block; flex: none; border-top: 2px solid var(--fg); }
+  #legend .weave { height: 3px; border: 0; border-radius: 2px;
+    background: linear-gradient(90deg, #ff4d4d, #9b6bff, #4f8dff, #2dd4bf); }
+  #legend .note { grid-column: 1 / -1; color: var(--muted); margin-top: 3px; }
+  #status { position: absolute; left: 12px; bottom: 12px; z-index: 2; font-size: 11.5px; color: var(--muted);
+    border-radius: 8px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
+  #empty { position: absolute; inset: 0; z-index: 2; display: none; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 14px; text-align: center; padding: 20px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div class="bar glass" role="toolbar" aria-label="Graph view">
+    <button id="fit" type="button" title="Fit the graph to the screen and follow it again">Fit</button>
+    <button id="relayout" type="button" title="Lay the graph out again">Reset layout</button>
+    <button id="focus" type="button" aria-pressed="false" title="Hide everything more than two steps from the selection">Focus selection</button>
+  </div>
+  <div id="cy" role="img" aria-label="Relationship graph. Select an entity or relationship to see its details beside the graph."></div>
+  <div id="empty">Nothing to show yet. Entities appear here as the run reveals them.</div>
+  <div id="status" class="glass" aria-live="polite"></div>
+  <details id="legend" class="glass">
+    <summary>Legend</summary>
+    <div class="grid">
+      <div id="legend-types" class="types"></div>
+      <div class="row"><span class="ln weave"></span>colour runs source → target</div>
+      <div class="row"><span class="ln"></span>evidenced (cited record)</div>
+      <div class="row"><span class="ln" style="border-top-style:dashed"></span>inferred by a rule</div>
+      <div class="row"><span class="ln" style="border-top-style:dotted"></span>? not verified</div>
+      <div class="row"><span class="ln" style="border-top-style:dashed;border-color:#ff5c5c"></span>✕ disputed</div>
+      <div class="note">Rings: dashed amber, finding awaiting review · solid red, freeze or confirmed · faded, cleared or dismissed. Thick line: confirmed by an officer.</div>
+    </div>
+  </details>
+</div>
+<script src="cytoscape.min.js"></script>
+<script src="graph.js"></script>
+</body>
+</html>

@@ -77,6 +77,14 @@ MATCH_THRESHOLD = float(os.environ.get("CLEARMATCH_MATCH_THRESHOLD", "85"))
 # Triage concurrency.
 TRIAGE_WORKERS = int(os.environ.get("CLEARMATCH_TRIAGE_WORKERS", "4"))
 
+# Graph intelligence: traversal and rendering bounds, and the age after which a relationship record is stale.
+GRAPH_MAX_DEPTH = int(os.environ.get("CLEARMATCH_GRAPH_MAX_DEPTH", "6"))  # hops from the designated person
+GRAPH_MAX_PATHS = 200  # simple paths enumerated per customer before the best one is chosen
+GRAPH_MAX_RENDER_NODES = 300  # nodes sent to the browser at once
+GRAPH_EXPAND_LIMIT = 25  # relationships added per "expand" of one node
+GRAPH_STALE_DAYS = int(os.environ.get("CLEARMATCH_GRAPH_STALE_DAYS", "730"))
+GRAPH_POLL_S = float(os.environ.get("CLEARMATCH_GRAPH_POLL_S", "1"))  # graph page refresh while a run is live
+
 # Server-side refusal fallback for Sonnet calls (Claude API only).
 ENABLE_FALLBACKS = os.environ.get("CLEARMATCH_FALLBACKS", "1") == "1"
 

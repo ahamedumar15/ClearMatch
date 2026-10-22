@@ -11,13 +11,17 @@ dependencies = [
     "rapidfuzz>=3.9",
     "streamlit>=1.45",
     "pandas>=2.0",
+    "networkx>=3.4",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 
 [tool.setuptools]
-packages = ["clearmatch", "clearmatch.ui"]
+packages = ["clearmatch", "clearmatch.graph", "clearmatch.ui"]
+
+[tool.setuptools.package-data]
+"clearmatch.ui" = ["graph_component/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
